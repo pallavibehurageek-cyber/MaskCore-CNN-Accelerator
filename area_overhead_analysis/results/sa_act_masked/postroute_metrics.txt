@@ -1,0 +1,22 @@
+design systolic_array_masked_act
+area_seq 19948.1760
+count_seq 3425
+area_comb 116602.1640
+count_comb 67215
+area_bufinv 22241.6280
+count_bufinv 5713
+area_clkbuf 1306.7820
+count_clkbuf 517
+area_tap 0.0000
+count_tap 0
+area_tie 0.0000
+count_tie 0
+area_fill 115136.0100
+count_fill 71401
+stdcell_area 160098.7500
+stdcell_count 76870
+core_area 275234.7600
+die_area 280958.3030
+die_wh 530.055 530.055
+core_util 0.5817
+route_drc_violations 0

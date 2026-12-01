@@ -1,0 +1,22 @@
+design bw_multiplier_wreg
+area_seq 43.7760
+count_seq 8
+area_comb 630.6480
+count_comb 304
+area_bufinv 34.8840
+count_bufinv 23
+area_clkbuf 7.1820
+count_clkbuf 3
+area_tap 0.0000
+count_tap 0
+area_tie 0.0000
+count_tie 0
+area_fill 633.7260
+count_fill 413
+stdcell_area 716.4900
+stdcell_count 338
+core_area 1350.2160
+die_area 1735.9722
+die_wh 41.665 41.665
+core_util 0.5306
+route_drc_violations 0

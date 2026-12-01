@@ -1,0 +1,45 @@
+Startpoint: x[0] (input port clocked by clk)
+Endpoint: p[14] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   2.000    2.000 ^ input external delay
+   0.060    2.060 ^ x[0] (in)
+   0.244    2.304 v _554_/Y (NAND4XL)
+   0.148    2.452 ^ _293_/Y (OAI211X1)
+   0.134    2.586 v _337_/Y (NAND3X1)
+   0.107    2.693 ^ _492_/Y (AOI221X1)
+   0.055    2.748 v _519_/Y (NOR2X1)
+   0.111    2.859 ^ _548_/Y (OAI31X1)
+   0.148    3.006 v _549_/Y (NAND3X1)
+   0.078    3.085 ^ _289_/Y (OAI21X1)
+   0.186    3.270 v _327_/Y (AOI33XL)
+   0.175    3.445 ^ _400_/Y (OAI32X1)
+   0.161    3.606 v _428_/Y (AOI31X1)
+   0.140    3.746 ^ _460_/Y (OAI31X1)
+   0.124    3.870 v _476_/Y (AOI31X1)
+   0.156    4.026 ^ _489_/Y (OAI31X1)
+   0.097    4.123 v _493_/Y (NAND2X1)
+   0.073    4.196 v _497_/Y (XNOR3X1)
+   0.041    4.237 v _589_/Y (BUFX3)
+   0.000    4.237 v p[14] (out)
+            4.237   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+  -2.000    8.000   output external delay
+            8.000   data required time
+-----------------------------------------------------------
+            8.000   data required time
+           -4.237   data arrival time
+-----------------------------------------------------------
+            3.763   slack (MET)
+
+
+wns max 0.00
+tns max 0.00

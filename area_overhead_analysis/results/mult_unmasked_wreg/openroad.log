@@ -1,0 +1,416 @@
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0388] unsupported LEF58_SPACING property for layer PWdummy :"SPACING 0.3 ;"
+[INFO ODB-0388] unsupported LEF58_WIDTH property for layer PWdummy :"WIDTH 0.3 ;"
+[INFO ODB-0388] unsupported LEF58_SPACING property for layer Nwell :"SPACING 0.6 ;"
+[INFO ODB-0388] unsupported LEF58_WIDTH property for layer Nwell :"WIDTH 0.3 ;"
+[INFO ODB-0227] LEF file: /home/ihs24/Desktop/Secure-AI-Accelerator-Design/area_overhead_analysis/results/pdk_derived/gsclib045_tech.router.lef, created 36 layers, 119 vias
+[INFO ODB-0227] LEF file: /home/ihs24/Desktop/Secure-AI-Accelerator-Design/45_nm_PDK/cadence/cadence_45nm/lef/gsclib045_macro.lef, created 574 library cells
+[INFO IFP-0107] Defining die area using utilization: 50.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (2.000, 2.000) snapped to (2.000, 3.420).
+[INFO IFP-0001] Added 21 rows of 188 site CoreSite.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 41.665 41.665 ) um
+[INFO IFP-0101] Core BBox: (  2.000  3.420 ) ( 39.600 39.330 ) um
+[INFO IFP-0102] Core area:                         1350.216 um^2
+[INFO IFP-0103] Total instances area:               709.308 um^2
+[INFO IFP-0104] Effective utilization:                0.525
+[INFO IFP-0105] Number of instances:                    335
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.00s
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 404
+[INFO PPL-0002] Number of I/O             35
+[INFO PPL-0003] Number of I/O w/sink      35
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 851.60 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.200  1.710 ) um
+[INFO GPL-0004] CoreBBox: (  2.000  3.420 ) ( 39.600 39.330 ) um
+[INFO GPL-0016] Core area:                    1350.216 um^2
+[INFO GPL-0036] Movable instances area:        709.308 um^2
+[INFO GPL-0037] Total instances area:          709.308 um^2
+[INFO GPL-0035] Pin density area adjust:       107.839 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               335
+[INFO GPL-0007] Movable instances:                 335
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    354
+[INFO GPL-0011] Number of pins:                   1232
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 41.665 41.665 ) um
+[INFO GPL-0013] Placement BBox: (  2.000  3.420 ) ( 39.600 39.330 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  1350.216 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:        817.147 um^2
+[INFO GPL-0019] Utilization:                    60.520 %
+[INFO GPL-0020] Standard cells area:           817.147 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 335	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000010 HPWL: 6764930
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000009 HPWL: 3102354
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000009 HPWL: 3108257
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000006 HPWL: 3122694
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000008 HPWL: 3119090
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[WARNING GPL-0302] Target density 0.6000 is too low for the available free area.
+Automatically adjusting to uniform density 0.6100.
+[INFO GPL-0023] Placement target density:       0.6100
+[INFO GPL-0024] Movable insts average area:      2.439 um^2
+[INFO GPL-0025] Ideal bin area:                  3.999 um^2
+[INFO GPL-0026] Ideal bin count:                   337
+[INFO GPL-0027] Total bin area:               1350.216 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       2.350 *  2.244 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9678 |  5.006720e+02 |   +0.00% |  2.69e-15 |      
+       10 |   0.9656 |  5.055540e+02 |   +0.98% |  4.38e-15 |      
+       20 |   0.9656 |  5.059415e+02 |   +0.08% |  7.14e-15 |      
+       30 |   0.9656 |  5.058185e+02 |   -0.02% |  1.16e-14 |      
+       40 |   0.9656 |  5.058120e+02 |   -0.00% |  1.90e-14 |      
+       50 |   0.9656 |  5.058605e+02 |   +0.01% |  3.09e-14 |      
+       60 |   0.9656 |  5.058845e+02 |   +0.00% |  5.03e-14 |      
+       70 |   0.9656 |  5.058510e+02 |   -0.01% |  8.19e-14 |      
+       80 |   0.9656 |  5.058645e+02 |   +0.00% |  1.33e-13 |      
+       90 |   0.9656 |  5.058950e+02 |   +0.01% |  2.17e-13 |      
+      100 |   0.9656 |  5.060165e+02 |   +0.02% |  3.54e-13 |      
+      110 |   0.9655 |  5.062200e+02 |   +0.04% |  5.77e-13 |      
+      120 |   0.9655 |  5.068090e+02 |   +0.12% |  9.39e-13 |      
+      130 |   0.9653 |  5.086235e+02 |   +0.36% |  1.53e-12 |      
+      140 |   0.9651 |  5.131290e+02 |   +0.89% |  2.49e-12 |      
+      150 |   0.9647 |  5.247910e+02 |   +2.27% |  4.06e-12 |      
+      160 |   0.9622 |  5.509615e+02 |   +4.99% |  6.61e-12 |      
+      170 |   0.9474 |  5.962860e+02 |   +8.23% |  1.08e-11 |      
+      180 |   0.9360 |  6.582285e+02 |  +10.39% |  1.75e-11 |      
+      190 |   0.9247 |  7.376105e+02 |  +12.06% |  2.86e-11 |      
+      200 |   0.9003 |  8.320975e+02 |  +12.81% |  4.65e-11 |      
+      210 |   0.8740 |  9.352200e+02 |  +12.39% |  7.58e-11 |      
+      220 |   0.8502 |  1.058073e+03 |  +13.14% |  1.23e-10 |      
+      230 |   0.8208 |  1.189025e+03 |  +12.38% |  2.01e-10 |      
+      240 |   0.7799 |  1.315811e+03 |  +10.66% |  3.28e-10 |      
+      250 |   0.7413 |  1.433302e+03 |   +8.93% |  5.34e-10 |      
+      260 |   0.6991 |  1.555591e+03 |   +8.53% |  8.69e-10 |      
+      270 |   0.6504 |  1.665129e+03 |   +7.04% |  1.42e-09 |      
+      280 |   0.6035 |  1.776585e+03 |   +6.69% |  2.31e-09 |      
+      290 |   0.5544 |  1.882406e+03 |   +5.96% |  3.76e-09 |      
+      300 |   0.5031 |  1.963691e+03 |   +4.32% |  6.12e-09 |      
+      310 |   0.4497 |  2.060600e+03 |   +4.94% |  9.97e-09 |      
+      320 |   0.4063 |  2.120454e+03 |   +2.90% |  1.62e-08 |      
+      330 |   0.3563 |  2.163555e+03 |   +2.03% |  2.64e-08 |      
+      340 |   0.3174 |  2.199312e+03 |   +1.65% |  4.18e-08 |      
+      350 |   0.3026 |  2.204488e+03 |   +0.24% |  6.16e-08 |      
+      360 |   0.2745 |  2.200727e+03 |   -0.17% |  9.07e-08 |      
+      370 |   0.2524 |  2.227229e+03 |   +1.20% |  1.34e-07 |      
+      380 |   0.2199 |  2.251074e+03 |   +1.07% |  1.97e-07 |      
+      390 |   0.1945 |  2.269918e+03 |   +0.84% |  2.90e-07 |      
+      400 |   0.1641 |  2.285532e+03 |   +0.69% |  4.27e-07 |      
+      410 |   0.1495 |  2.301969e+03 |   +0.72% |  6.29e-07 |      
+      420 |   0.1304 |  2.325499e+03 |   +1.02% |  9.27e-07 |      
+      430 |   0.1129 |  2.339867e+03 |   +0.62% |  1.37e-06 |      
+      436 |   0.0980 |  2.347557e+03 |          |  1.79e-06 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 436
+[INFO GPL-1002] Placed Cell Area              817.1474
+[INFO GPL-1003] Available Free Area          1350.2160
+[INFO GPL-1004] Minimum Feasible Density        0.6100 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.6724
+[INFO GPL-1008]     - For 80% usage of free space: 0.7565
+[INFO GPL-1014] Final placement area: 817.15 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 2363.77
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       354
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.02s
+[INFO DPL-0006] Core area: 1350.22 um^2
+[INFO DPL-0007] Movable instances area: 709.31 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 52.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 335 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        194 |        58 |       136
+        1 |          4 |         2 |         2
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.00s
+Placement Analysis
+---------------------------------
+total displacement        551.0 u
+average displacement        1.6 u
+max displacement            4.3 u
+original HPWL            2363.8 u
+legalized HPWL           2711.7 u
+delta HPWL                   15 %
+
+[INFO CTS-0050] Root buffer is CLKBUFX4.
+[INFO CTS-0051] Sink buffer is CLKBUFX4.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUFX2
+                    CLKBUFX4
+                    CLKBUFX8
+[INFO CTS-0049] Characterization buffer is CLKBUFX8.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 8 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 8.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 17100  dbu (8 um).
+[INFO CTS-0023]  Original sink region: [(30790, 63465), (55190, 73335)].
+[INFO CTS-0024]  Normalized sink region: [(1.80058, 3.7114), (3.22749, 4.2886)].
+[INFO CTS-0025]     Width:  1.4269.
+[INFO CTS-0026]     Height: 0.5772.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 4
+    Sub-region size: 0.7135 X 0.5772
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (696.009 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 8.
+[INFO CTS-0018]     Created 3 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 3 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 4:2..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 8
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 20.01 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 0
+[INFO CTS-0500] Runtime: 2.98s
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.02s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+[INFO DPL-0006] Core area: 1350.22 um^2
+[INFO DPL-0007] Movable instances area: 716.49 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 53.1%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 338 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         20 |         4 |        16
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.00s
+Placement Analysis
+---------------------------------
+total displacement          5.5 u
+average displacement        0.0 u
+max displacement            2.9 u
+original HPWL            2732.4 u
+legalized HPWL           2734.2 u
+delta HPWL                    0 %
+
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.02s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+[INFO DPL-0006] Core area: 1350.22 um^2
+[INFO DPL-0007] Movable instances area: 716.49 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 53.1%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 338 cells
+[INFO DPL-0500] Runtime: 0.00s
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL            2734.2 u
+legalized HPWL           2734.2 u
+delta HPWL                    0 %
+
+[INFO DPL-0001] Placed 413 filler instances.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Cont
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Cont
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via5
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via6
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via7
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via8
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via8
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via9
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via9
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via10
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via10
+[INFO DRT-0167] List of default vias:
+  Layer Via2
+    default via: M3_M2_VH
+  Layer Via3
+    default via: M4_M3_HV
+  Layer Via4
+    default via: M5_M4_VH
+  Layer Via5
+    default via: M6_M5_HV
+  Layer Via6
+    default via: M7_M6_VH
+  Layer Via7
+    default via: M8_M7_HV
+  Layer Via8
+    default via: M9_M8_VH
+  Layer Via9
+    default via: M10_M9_HV
+  Layer Via10
+    default via: M11_M10_VH
+  Layer Bondpad
+    default via: none
+[INFO DRT-0168] Init region query.
+[INFO DRT-0033] Poly shape region query size = 0.
+[INFO DRT-0033] Cont shape region query size = 0.
+[INFO DRT-0033] Metal1 shape region query size = 8781.
+[INFO DRT-0033] Via1 shape region query size = 176.
+[INFO DRT-0033] Metal2 shape region query size = 176.
+[INFO DRT-0033] Via2 shape region query size = 176.
+[INFO DRT-0033] Metal3 shape region query size = 176.
+[INFO DRT-0033] Via3 shape region query size = 176.
+[INFO DRT-0033] Metal4 shape region query size = 131.
+[INFO DRT-0033] Via4 shape region query size = 0.
+[INFO DRT-0033] Metal5 shape region query size = 0.
+[INFO DRT-0033] Via5 shape region query size = 0.
+[INFO DRT-0033] Metal6 shape region query size = 0.
+[INFO DRT-0033] Via6 shape region query size = 0.
+[INFO DRT-0033] Metal7 shape region query size = 0.
+[INFO DRT-0033] Via7 shape region query size = 0.
+[INFO DRT-0033] Metal8 shape region query size = 0.
+[INFO DRT-0033] Via8 shape region query size = 0.
+[INFO DRT-0033] Metal9 shape region query size = 0.
+[INFO DRT-0033] Via9 shape region query size = 0.
+[INFO DRT-0033] Metal10 shape region query size = 0.
+[INFO DRT-0033] Via10 shape region query size = 0.
+[INFO DRT-0033] Metal11 shape region query size = 0.
+[INFO DRT-0033] Bondpad shape region query size = 0.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0036] Poly guide region query size = 0.
+[INFO DRT-0036] Cont guide region query size = 0.
+[INFO DRT-0036] Metal1 guide region query size = 895.
+[INFO DRT-0036] Via1 guide region query size = 0.
+[INFO DRT-0036] Metal2 guide region query size = 716.
+[INFO DRT-0036] Via2 guide region query size = 0.
+[INFO DRT-0036] Metal3 guide region query size = 360.
+[INFO DRT-0036] Via3 guide region query size = 0.
+[INFO DRT-0036] Metal4 guide region query size = 55.
+[INFO DRT-0036] Via4 guide region query size = 0.
+[INFO DRT-0036] Metal5 guide region query size = 5.
+[INFO DRT-0036] Via5 guide region query size = 0.
+[INFO DRT-0036] Metal6 guide region query size = 0.
+[INFO DRT-0036] Via6 guide region query size = 0.
+[INFO DRT-0036] Metal7 guide region query size = 0.
+[INFO DRT-0036] Via7 guide region query size = 0.
+[INFO DRT-0036] Metal8 guide region query size = 0.
+[INFO DRT-0036] Via8 guide region query size = 0.
+[INFO DRT-0036] Metal9 guide region query size = 0.
+[INFO DRT-0036] Via9 guide region query size = 0.
+[INFO DRT-0036] Metal10 guide region query size = 0.
+[INFO DRT-0036] Via10 guide region query size = 0.
+[INFO DRT-0036] Metal11 guide region query size = 0.
+[INFO DRT-0036] Bondpad guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0501] Runtime: 13.87s
+Design area 716 um^2 53% utilization.
+Cell type report:                       Count       Area
+  Fill cell                               413     633.73
+  Buffer                                   14      28.73
+  Clock buffer                              3       7.18
+  Inverter                                  9       6.16
+  Sequential cell                           8      43.78
+  Multi-Input combinational cell          304     630.65
+  Total                                   751    1350.22
+
+Cell instance report:
+  AND2X1                                   30      41.04
+  AND3XL                                    2       4.10
+  AND4X1                                    3       7.18
+  AO21X1                                    1       2.39
+  AO22X1                                    1       2.74
+  AOI211XL                                  4       8.21
+  AOI21X1                                  13      22.23
+  AOI221X1                                  1       2.39
+  AOI22X1                                  10      20.52
+  AOI31X1                                   6      12.31
+  AOI32X1                                   2       4.79
+  AOI33XL                                   2       4.79
+  BUFX3                                    14      28.73
+  CLKBUFX4                                  3       7.18
+  CLKXOR2X1                                 9      24.62
+  DFFHQX1                                   8      43.78
+  FILL1                                   119      40.70
+  FILL16                                   33     180.58
+  FILL2                                   107      73.19
+  FILL32                                    3      32.83
+  FILL4                                    78     106.70
+  FILL8                                    73     199.73
+  INVX1                                     9       6.16
+  MX2X1                                    11      26.33
+  MXI2XL                                    2       4.79
+  NAND2BX1                                  7       9.58
+  NAND2X1                                  50      51.30
+  NAND3BXL                                  5       8.55
+  NAND3X1                                   3       5.13
+  NAND4XL                                   8      13.68
+  NOR2BX1                                   7       9.58
+  NOR2X1                                   16      16.42
+  NOR3X1                                    8      13.68
+  OA21X1                                    6      12.31
+  OAI211X1                                  7      11.97
+  OAI21X1                                  21      35.91
+  OAI22X1                                   2       4.10
+  OAI2BB1X1                                10      17.10
+  OAI31X1                                   5      10.26
+  OAI32X1                                   1       2.39
+  OR2X1                                     4       5.47
+  OR3X1                                     1       2.05
+  XNOR2X1                                  26      62.24
+  XNOR3X1                                  14     105.34
+  XOR3X1                                    6      45.14

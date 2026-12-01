@@ -1,0 +1,22 @@
+design processing_element
+area_seq 276.3360
+count_seq 49
+area_comb 980.1720
+count_comb 481
+area_bufinv 90.6300
+count_bufinv 33
+area_clkbuf 17.1000
+count_clkbuf 8
+area_tap 0.0000
+count_tap 0
+area_tie 0.0000
+count_tie 0
+area_fill 1039.3380
+count_fill 597
+stdcell_area 1364.2380
+stdcell_count 571
+core_area 2403.5760
+die_area 2941.9776
+die_wh 54.240 54.240
+core_util 0.5676
+route_drc_violations 0

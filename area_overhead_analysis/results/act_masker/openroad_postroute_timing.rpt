@@ -1,0 +1,49 @@
+Startpoint: mask_en (input port clocked by clk)
+Endpoint: act1_flat[159] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.072    2.072 v mask_en (in)
+   0.231    2.303 v fanout109/Y (BUFX3)
+   0.233    2.536 v _3534_/Y (AND2X1)
+   0.136    2.671 ^ _3535_/Y (NOR2BX1)
+   0.078    2.750 v _3550_/Y (AOI211XL)
+   0.133    2.882 ^ _3554_/Y (OAI31X1)
+   0.110    2.992 v _3567_/Y (OAI211X1)
+   0.187    3.180 ^ _3582_/Y (AOI31X1)
+   0.203    3.382 v _3590_/Y (AOI32X1)
+   0.149    3.531 ^ _3602_/Y (OAI31X1)
+   0.161    3.692 v _3613_/Y (AOI32X1)
+   0.160    3.852 ^ _3625_/Y (OAI31X1)
+   0.144    3.996 v _3636_/Y (AOI32X1)
+   0.158    4.154 ^ _3648_/Y (OAI31X1)
+   0.141    4.295 v _3659_/Y (AOI32X1)
+   0.148    4.443 ^ _3671_/Y (OAI31X1)
+   0.161    4.604 v _3683_/Y (AOI32X1)
+   0.111    4.715 v _3693_/Y (NAND3BXL)
+   0.092    4.807 v _3699_/Y (OAI2BB1X1)
+   0.065    4.871 ^ _3715_/Y (OAI211X1)
+   0.050    4.921 v _3716_/Y (OAI31X1)
+   0.115    5.036 ^ _3717_/Y (XNOR2X1)
+   0.000    5.036 ^ act1_flat[159] (out)
+            5.036   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (propagated)
+   0.000   10.000   clock reconvergence pessimism
+  -2.000    8.000   output external delay
+            8.000   data required time
+-----------------------------------------------------------
+            8.000   data required time
+           -5.036   data arrival time
+-----------------------------------------------------------
+            2.964   slack (MET)
+
+
+wns max 0.00
+tns max 0.00

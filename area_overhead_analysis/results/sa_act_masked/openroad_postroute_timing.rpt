@@ -1,0 +1,69 @@
+Startpoint: act0_flat[37] (input port clocked by clk)
+Endpoint: _26167_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 ^ input external delay
+   0.094    2.094 ^ act0_flat[37] (in)
+   0.326    2.419 v g_row[1].g_col[0].pe_inst.u_mul0/_1686_/Y (NAND4XL)
+   0.161    2.580 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1709_/Y (NAND2X1)
+   0.080    2.661 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1753_/Y (XNOR2X1)
+   0.066    2.727 v g_row[1].g_col[0].pe_inst.u_mul0/_1764_/Y (XOR3X1)
+   0.069    2.796 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1786_/Y (XOR3X1)
+   0.036    2.832 v g_row[1].g_col[0].pe_inst.u_mul0/_1797_/Y (AOI31X1)
+   0.149    2.980 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1820_/Y (AOI211XL)
+   0.067    3.048 ^ g_row[1].g_col[0].pe_inst.u_mul0/_2097_/Y (OR2X1)
+   0.124    3.171 v g_row[1].g_col[0].pe_inst.u_mul0/_2142_/Y (NAND4XL)
+   0.101    3.272 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1369_/Y (NAND4XL)
+   0.086    3.358 v g_row[1].g_col[0].pe_inst.u_mul0/_1416_/Y (OAI211X1)
+   0.128    3.487 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1418_/Y (AOI32X1)
+   0.073    3.560 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1465_/Y (OR2X1)
+   0.109    3.669 v g_row[1].g_col[0].pe_inst.u_mul0/_1514_/Y (AOI31X1)
+   0.172    3.841 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1559_/Y (OAI31X1)
+   0.222    4.063 v g_row[1].g_col[0].pe_inst.u_mul0/_1607_/Y (AOI32X1)
+   0.177    4.239 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1658_/Y (OAI31X1)
+   0.155    4.394 v g_row[1].g_col[0].pe_inst.u_mul0/_1705_/Y (AOI31X1)
+   0.147    4.541 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1749_/Y (OAI31X1)
+   0.152    4.693 v g_row[1].g_col[0].pe_inst.u_mul0/_1799_/Y (AOI31X1)
+   0.220    4.913 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1845_/Y (OAI31X1)
+   0.188    5.101 v g_row[1].g_col[0].pe_inst.u_mul0/_1889_/Y (AOI21X1)
+   0.144    5.246 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1946_/Y (OAI31X1)
+   0.158    5.404 v g_row[1].g_col[0].pe_inst.u_mul0/_1994_/Y (AOI31X1)
+   0.206    5.610 ^ g_row[1].g_col[0].pe_inst.u_mul0/_2040_/Y (OAI31X1)
+   0.192    5.802 v g_row[1].g_col[0].pe_inst.u_mul0/_2089_/Y (AOI31X1)
+   0.129    5.931 ^ g_row[1].g_col[0].pe_inst.u_mul0/_2139_/Y (OAI31X1)
+   0.150    6.081 v g_row[1].g_col[0].pe_inst.u_mul0/_2188_/Y (AOI31X1)
+   0.190    6.271 ^ g_row[1].g_col[0].pe_inst.u_mul0/_2231_/Y (OAI31X1)
+   0.162    6.433 v g_row[1].g_col[0].pe_inst.u_mul0/_1141_/Y (AOI31X1)
+   0.147    6.581 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1185_/Y (OAI31X1)
+   0.115    6.696 v g_row[1].g_col[0].pe_inst.u_mul0/_1187_/Y (MXI2XL)
+   0.072    6.768 ^ g_row[1].g_col[0].pe_inst.u_mul0/_1188_/Y (NOR2X1)
+   0.037    6.805 ^ g_row[1].g_col[0].pe_inst.u_mul0/_2281_/Y (BUFX3)
+   0.056    6.860 v _15029_/Y (XNOR2X1)
+   0.061    6.921 v _15030_/Y (AO21X1)
+   0.071    6.992 v _15033_/Y (OAI2BB1X1)
+   0.054    7.047 ^ _15036_/Y (AOI31X1)
+   0.055    7.102 ^ _15038_/Y (NOR2BX2)
+   0.041    7.143 ^ wire26/Y (CLKBUFX20)
+   0.000    7.143 ^ _26167_/D (DFFHQX1)
+            7.143   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.759   10.759   clock network delay (propagated)
+   0.000   10.759   clock reconvergence pessimism
+           10.759 ^ _26167_/CK (DFFHQX1)
+  -0.019   10.740   library setup time
+           10.740   data required time
+-----------------------------------------------------------
+           10.740   data required time
+           -7.143   data arrival time
+-----------------------------------------------------------
+            3.597   slack (MET)
+
+
+wns max 0.00
+tns max 0.00

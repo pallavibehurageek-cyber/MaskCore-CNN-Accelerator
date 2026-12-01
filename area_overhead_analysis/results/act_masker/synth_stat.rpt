@@ -1,0 +1,46 @@
+
+19. Printing statistics.
+
+=== act_masker ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2445        - wires
+     2802        - wire bits
+      327        - public wires
+      684        - public wire bits
+        7        - ports
+      364        - port bits
+     2758  6248.34 cells
+      171  233.928   AND2X1
+        5    10.26   AOI211XL
+      100      171   AOI21X1
+       27   55.404   AOI2BB1X1
+       14   28.728   AOI31X1
+       26   62.244   AOI32X1
+      138  377.568   CLKXOR2X1
+      320  1751.04   DFFHQX1
+      199  136.116   INVX1
+        2    4.788   MX2X1
+       35    83.79   MXI2XL
+       53   72.504   NAND2BX1
+      264  270.864   NAND2X1
+       27    46.17   NAND3BXL
+        3     5.13   NAND4XL
+       13   17.784   NOR2BX1
+       52   53.352   NOR2X1
+        2    4.104   OA21X1
+        1    2.394   OA22X1
+      181   309.51   OAI211X1
+      129   220.59   OAI21X1
+       15    35.91   OAI221X1
+       41    70.11   OAI2BB1X1
+       26   53.352   OAI31X1
+        5    11.97   OAI32X1
+       16   21.888   OR2X1
+      893 2.14E+03   XNOR2X1
+
+   Chip area for module '\act_masker': 6248.340000
+     of which used for sequential elements: 1751.040000 (28.02%)
+
