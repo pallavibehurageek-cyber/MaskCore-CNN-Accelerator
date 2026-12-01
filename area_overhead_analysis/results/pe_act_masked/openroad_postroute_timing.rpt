@@ -1,0 +1,69 @@
+Startpoint: act1_in[5] (input port clocked by clk)
+Endpoint: _0967_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 ^ input external delay
+   0.098    2.098 ^ act1_in[5] (in)
+   0.273    2.371 v u_mul1/_1686_/Y (NAND4XL)
+   0.136    2.507 ^ u_mul1/_1709_/Y (NAND2X1)
+   0.076    2.582 ^ u_mul1/_1753_/Y (XNOR2X1)
+   0.091    2.673 v u_mul1/_1764_/Y (XOR3X1)
+   0.059    2.732 ^ u_mul1/_1786_/Y (XOR3X1)
+   0.030    2.762 v u_mul1/_1797_/Y (AOI31X1)
+   0.187    2.949 ^ u_mul1/_1820_/Y (AOI211XL)
+   0.072    3.022 ^ u_mul1/_2097_/Y (OR2X1)
+   0.203    3.225 v u_mul1/_2142_/Y (NAND4XL)
+   0.152    3.377 ^ u_mul1/_1369_/Y (NAND4XL)
+   0.072    3.449 v u_mul1/_1416_/Y (OAI211X1)
+   0.095    3.544 ^ u_mul1/_1418_/Y (AOI32X1)
+   0.069    3.613 ^ u_mul1/_1468_/Y (OAI2BB1X1)
+   0.098    3.711 v u_mul1/_1514_/Y (AOI31X1)
+   0.131    3.843 ^ u_mul1/_1559_/Y (OAI31X1)
+   0.165    4.008 v u_mul1/_1607_/Y (AOI32X1)
+   0.144    4.152 ^ u_mul1/_1658_/Y (OAI31X1)
+   0.123    4.274 v u_mul1/_1705_/Y (AOI31X1)
+   0.127    4.401 ^ u_mul1/_1749_/Y (OAI31X1)
+   0.116    4.517 v u_mul1/_1794_/Y (AOI21X1)
+   0.143    4.660 ^ u_mul1/_1845_/Y (OAI31X1)
+   0.145    4.806 v u_mul1/_1894_/Y (AOI31X1)
+   0.150    4.955 ^ u_mul1/_1946_/Y (OAI31X1)
+   0.171    5.126 v u_mul1/_1994_/Y (AOI31X1)
+   0.169    5.295 ^ u_mul1/_2040_/Y (OAI31X1)
+   0.156    5.451 v u_mul1/_2089_/Y (AOI31X1)
+   0.124    5.575 ^ u_mul1/_2139_/Y (OAI31X1)
+   0.140    5.715 v u_mul1/_2188_/Y (AOI31X1)
+   0.229    5.944 ^ u_mul1/_2231_/Y (OAI31X1)
+   0.207    6.152 v u_mul1/_1141_/Y (AOI31X1)
+   0.131    6.283 ^ u_mul1/_1185_/Y (OAI31X1)
+   0.079    6.362 v u_mul1/_1187_/Y (MXI2XL)
+   0.122    6.485 ^ u_mul1/_1188_/Y (NOR2X1)
+   0.066    6.551 ^ u_mul1/_2281_/Y (BUFX3)
+   0.025    6.576 v _0491_/Y (NOR2X1)
+   0.067    6.643 ^ _0493_/Y (NOR2BX1)
+   0.111    6.754 v _0495_/Y (OAI2BB1X1)
+   0.095    6.849 v _0498_/Y (OAI2BB1X1)
+   0.058    6.907 ^ _0501_/Y (AOI31X1)
+   0.056    6.963 ^ _0502_/Y (NOR2BX1)
+   0.000    6.963 ^ _0967_/D (DFFHQX1)
+            6.963   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.175   10.175   clock network delay (propagated)
+   0.000   10.175   clock reconvergence pessimism
+           10.175 ^ _0967_/CK (DFFHQX1)
+  -0.028   10.147   library setup time
+           10.147   data required time
+-----------------------------------------------------------
+           10.147   data required time
+           -6.963   data arrival time
+-----------------------------------------------------------
+            3.184   slack (MET)
+
+
+wns max 0.00
+tns max 0.00

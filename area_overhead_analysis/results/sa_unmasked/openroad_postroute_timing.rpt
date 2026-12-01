@@ -1,0 +1,59 @@
+Startpoint: act_flat[9] (input port clocked by clk)
+Endpoint: _26340_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 ^ input external delay
+   0.110    2.110 ^ act_flat[9] (in)
+   0.257    2.367 v _16582_/Y (NAND4XL)
+   0.088    2.454 v _16584_/Y (AND2X1)
+   0.189    2.643 ^ _16610_/Y (AOI211XL)
+   0.143    2.786 v _16615_/Y (OAI21X1)
+   0.191    2.977 ^ _16617_/Y (AOI33XL)
+   0.160    3.138 v _16638_/Y (AOI21X1)
+   0.132    3.270 ^ _16668_/Y (OAI31X1)
+   0.188    3.457 v _16671_/Y (NAND3BXL)
+   0.163    3.621 ^ _16710_/Y (AOI31X1)
+   0.142    3.763 v _16751_/Y (AOI32X1)
+   0.139    3.902 ^ _16772_/Y (OAI31X1)
+   0.119    4.021 v _16780_/Y (AOI21X1)
+   0.105    4.126 ^ _16821_/Y (NOR2X1)
+   0.060    4.186 v _16822_/Y (NOR2X1)
+   0.117    4.303 ^ _16879_/Y (OAI32X1)
+   0.111    4.413 v _16880_/Y (AOI21X1)
+   0.089    4.502 ^ _16881_/Y (OAI21X1)
+   0.188    4.690 v _16883_/Y (AOI21X1)
+   0.148    4.838 ^ _16884_/Y (OAI21X1)
+   0.138    4.976 v _23624_/Y (AOI211XL)
+   0.124    5.100 ^ _23625_/Y (OAI31X1)
+   0.096    5.196 v _23626_/Y (AOI21X1)
+   0.137    5.333 ^ _24966_/Y (NOR4X1)
+   0.132    5.465 v _24972_/Y (OAI21X1)
+   0.126    5.591 ^ _14226_/Y (OAI31X1)
+   0.085    5.677 v _14229_/Y (AOI21X1)
+   0.062    5.739 v _14230_/Y (OA21X1)
+   0.058    5.797 v _15176_/Y (OA21X1)
+   0.041    5.838 ^ _15178_/Y (OAI21X1)
+   0.041    5.879 v _15180_/Y (AOI21X1)
+   0.000    5.879 v _26340_/D (DFFHQX1)
+            5.879   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.554   10.554   clock network delay (propagated)
+   0.000   10.554   clock reconvergence pessimism
+           10.554 ^ _26340_/CK (DFFHQX1)
+  -0.014   10.540   library setup time
+           10.540   data required time
+-----------------------------------------------------------
+           10.540   data required time
+           -5.879   data arrival time
+-----------------------------------------------------------
+            4.662   slack (MET)
+
+
+wns max 0.00
+tns max 0.00

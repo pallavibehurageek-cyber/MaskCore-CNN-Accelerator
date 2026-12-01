@@ -1,0 +1,22 @@
+design processing_element_masked_act
+area_seq 754.1100
+count_seq 137
+area_comb 4601.6100
+count_comb 2688
+area_bufinv 325.5840
+count_bufinv 159
+area_clkbuf 102.6000
+count_clkbuf 32
+area_tap 0.0000
+count_tap 0
+area_tie 0.0000
+count_tie 0
+area_fill 4989.0960
+count_fill 2774
+stdcell_area 5783.9040
+stdcell_count 3016
+core_area 10773.0000
+die_area 11907.1744
+die_wh 109.120 109.120
+core_util 0.5369
+route_drc_violations 0

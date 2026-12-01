@@ -1,0 +1,174 @@
+
+19. Printing statistics.
+
+=== $paramod$f56c91adf899bdf71a658cc74d223247836c4091\share_multiplier ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1145        - wires
+     1214        - wire bits
+       35        - public wires
+      104        - public wire bits
+        3        - ports
+       72        - port bits
+     1174 2.04E+03 cells
+       40    54.72   AND2X1
+        8   16.416   AND3XL
+       19   45.486   AND4X1
+       31   74.214   AO21X1
+        4   10.944   AO22X1
+        9   18.468   AOI211XL
+       30     51.3   AOI21X1
+        2    4.788   AOI221X1
+       32   65.664   AOI22X1
+        7   14.364   AOI2BB1X1
+       11   22.572   AOI31X1
+        3    7.182   AOI32X1
+        1    2.394   AOI33XL
+       32   65.664   BUFX3
+       15    41.04   CLKXOR2X1
+       24   16.416   INVX1
+        4    9.576   MX2X1
+        4    9.576   MXI2XL
+       24   32.832   NAND2BX1
+      294  301.644   NAND2X1
+       52    88.92   NAND3BXL
+       16    27.36   NAND3X1
+       15    25.65   NAND4XL
+       15    20.52   NOR2BX1
+       84   86.184   NOR2X1
+        5     8.55   NOR3X1
+        1     1.71   NOR4X1
+        1    2.052   OA21X1
+        1    2.394   OA22X1
+       21    35.91   OAI211X1
+       36    61.56   OAI21X1
+        4    8.208   OAI22X1
+       90    153.9   OAI2BB1X1
+        1    3.762   OAI2BB2XL
+       12   24.624   OAI31X1
+        1    2.394   OAI32X1
+       17   23.256   OR2X1
+        5    10.26   OR3X1
+      183  438.102   XNOR2X1
+       14  105.336   XNOR3X1
+        6   45.144   XOR3X1
+
+   Chip area for module '$paramod$f56c91adf899bdf71a658cc74d223247836c4091\share_multiplier': 2041.056000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== processing_element_masked_act ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      547        - wires
+      809        - wire bits
+       79        - public wires
+      341        - public wire bits
+       15        - ports
+      277        - port bits
+      605  1443.24 cells
+       95   129.96   AND2X1
+        1    2.394   AO21X1
+        5    10.26   AOI211XL
+       34    58.14   AOI21X1
+        1    2.394   AOI221X1
+        3    6.156   AOI2BB1X1
+       15    30.78   AOI31X1
+        3    8.208   CLKXOR2X1
+      137  749.664   DFFHQX1
+       16   10.944   INVX1
+        8   19.152   MXI2XL
+        4    5.472   NAND2BX1
+       60    61.56   NAND2X1
+        1     1.71   NAND3BXL
+        1     1.71   NAND3X1
+       27   36.936   NOR2BX1
+       77   79.002   NOR2X1
+        2    4.104   NOR3BX1
+        4     6.84   NOR3X1
+        5    10.26   OA21X1
+        8    13.68   OAI211X1
+       26    44.46   OAI21X1
+        9    15.39   OAI2BB1X1
+        7   14.364   OAI31X1
+       14   19.152   OR2X1
+       42  100.548   XNOR2X1
+        2        - submodules
+        2        -   $paramod$f56c91adf899bdf71a658cc74d223247836c4091\share_multiplier
+
+   Chip area for module '\processing_element_masked_act': 1443.240000
+     of which used for sequential elements: 749.664000 (51.94%)
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+     2953 5.53E+03 processing_element_masked_act
+     1174 2.04E+03 $paramod$f56c91adf899bdf71a658cc74d223247836c4091\share_multiplier
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+     2837        - wires
+     3237        - wire bits
+      149        - public wires
+      549        - public wire bits
+       21        - ports
+      421        - port bits
+        -        - memories
+        -        - memory bits
+        -        - processes
+     2953 5.53E+03 cells
+      175    239.4   AND2X1
+       16   32.832   AND3XL
+       38   90.972   AND4X1
+       63  150.822   AO21X1
+        8   21.888   AO22X1
+       23   47.196   AOI211XL
+       94   160.74   AOI21X1
+        5    11.97   AOI221X1
+       64  131.328   AOI22X1
+       17   34.884   AOI2BB1X1
+       37   75.924   AOI31X1
+        6   14.364   AOI32X1
+        2    4.788   AOI33XL
+       64  131.328   BUFX3
+       33   90.288   CLKXOR2X1
+      137  749.664   DFFHQX1
+       64   43.776   INVX1
+        8   19.152   MX2X1
+       16   38.304   MXI2XL
+       52   71.136   NAND2BX1
+      648  664.848   NAND2X1
+      105   179.55   NAND3BXL
+       33    56.43   NAND3X1
+       30     51.3   NAND4XL
+       57   77.976   NOR2BX1
+      245   251.37   NOR2X1
+        2    4.104   NOR3BX1
+       14    23.94   NOR3X1
+        2     3.42   NOR4X1
+        7   14.364   OA21X1
+        2    4.788   OA22X1
+       50     85.5   OAI211X1
+       98   167.58   OAI21X1
+        8   16.416   OAI22X1
+      189   323.19   OAI2BB1X1
+        2    7.524   OAI2BB2XL
+       31   63.612   OAI31X1
+        2    4.788   OAI32X1
+       48   65.664   OR2X1
+       10    20.52   OR3X1
+      408  976.752   XNOR2X1
+       28  210.672   XNOR3X1
+       12   90.288   XOR3X1
+        2 4.08E+03 submodules
+        2 4.08E+03   $paramod$f56c91adf899bdf71a658cc74d223247836c4091\share_multiplier
+
+   Chip area for top module '\processing_element_masked_act': 5525.352000
+     of which used for sequential elements: 749.664000 (13.57%)
+

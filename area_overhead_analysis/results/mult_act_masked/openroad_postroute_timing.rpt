@@ -1,0 +1,47 @@
+Startpoint: a1[3] (input port clocked by clk)
+Endpoint: p1[15] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 ^ input external delay
+   0.056    2.056 ^ a1[3] (in)
+   0.298    2.354 v u_dom1/_474_/Y (NAND4XL)
+   0.253    2.607 ^ u_dom1/_718_/Y (AOI211XL)
+   0.095    2.701 v u_dom1/_835_/Y (NOR2X1)
+   0.082    2.783 v u_dom1/_848_/Y (XNOR3X1)
+   0.061    2.844 ^ u_dom1/_851_/Y (XOR3X1)
+   0.037    2.881 v u_dom1/_859_/Y (AOI31X1)
+   0.180    3.061 ^ u_dom1/_860_/Y (AOI211XL)
+   0.102    3.163 v u_dom1/_514_/Y (AOI221X1)
+   0.059    3.221 v u_dom1/_516_/Y (NAND2BX1)
+   0.060    3.281 v u_dom1/_519_/Y (NOR3BX1)
+   0.070    3.351 ^ u_dom1/_567_/Y (OAI21X1)
+   0.123    3.474 v u_dom1/_612_/Y (AOI31X1)
+   0.148    3.622 ^ u_dom1/_658_/Y (OAI31X1)
+   0.143    3.765 v u_dom1/_705_/Y (AOI31X1)
+   0.120    3.885 ^ u_dom1/_755_/Y (OAI31X1)
+   0.092    3.976 v u_dom1/_792_/Y (AOI21X1)
+   0.051    4.028 ^ u_dom1/_803_/Y (AOI2BB1X1)
+   0.062    4.090 v u_dom1/_834_/Y (XNOR2X1)
+   0.063    4.154 v u_dom1/_909_/Y (BUFX3)
+   0.001    4.155 v p1[15] (out)
+            4.155   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (propagated)
+   0.000   10.000   clock reconvergence pessimism
+  -2.000    8.000   output external delay
+            8.000   data required time
+-----------------------------------------------------------
+            8.000   data required time
+           -4.155   data arrival time
+-----------------------------------------------------------
+            3.845   slack (MET)
+
+
+wns max 0.00
+tns max 0.00

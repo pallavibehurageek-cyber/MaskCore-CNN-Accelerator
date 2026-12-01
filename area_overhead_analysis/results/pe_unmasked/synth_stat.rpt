@@ -1,0 +1,57 @@
+
+19. Printing statistics.
+
+=== processing_element ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      516        - wires
+      606        - wire bits
+       11        - public wires
+      101        - public wire bits
+       11        - ports
+      101        - port bits
+      554  1261.98 cells
+       35    47.88   AND2X1
+        4    8.208   AND3XL
+        6   14.364   AND4X1
+        1    2.736   AO22X1
+        3    6.156   AOI211XL
+       42    71.82   AOI21X1
+        1    2.394   AOI221X1
+       11   22.572   AOI22X1
+        8   16.416   AOI2BB1X1
+        6   12.312   AOI31X1
+        2    4.788   AOI32X1
+        9   24.624   CLKXOR2X1
+       49  268.128   DFFHQX1
+       24   16.416   INVX1
+        2    4.788   MX2X1
+       12   28.728   MXI2XL
+        4    5.472   NAND2BX1
+       84   86.184   NAND2X1
+        3     5.13   NAND3BXL
+        3     5.13   NAND3X1
+       10     17.1   NAND4XL
+        9   12.312   NOR2BX1
+       36   36.936   NOR2X1
+        3     5.13   NOR3X1
+        1     1.71   NOR4X1
+       10    20.52   OA21X1
+        3     5.13   OAI211X1
+       52    88.92   OAI21X1
+        3    6.156   OAI22X1
+       19    32.49   OAI2BB1X1
+        5    10.26   OAI31X1
+        3    7.182   OAI32X1
+       10    13.68   OR2X1
+        7   14.364   OR3X1
+        1    2.052   OR4X1
+       42  100.548   XNOR2X1
+       18  135.432   XNOR3X1
+       13   97.812   XOR3X1
+
+   Chip area for module '\processing_element': 1261.980000
+     of which used for sequential elements: 268.128000 (21.25%)
+

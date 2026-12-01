@@ -1,0 +1,70 @@
+Startpoint: act_flat[10] (input port clocked by clk)
+Endpoint: _140113_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   2.000    2.000 v input external delay
+   0.028    2.028 v act_flat[10] (in)
+   0.184    2.212 v fanout2579/Y (BUFX8)
+   0.195    2.407 v fanout2578/Y (BUFX8)
+   0.151    2.558 ^ _123317_/Y (CLKINVX4)
+   0.077    2.635 ^ wire1802/Y (BUFX20)
+   0.058    2.693 ^ wire1801/Y (BUFX20)
+   0.049    2.742 v _077163_/Y (NOR2X1)
+   0.176    2.918 ^ _077496_/Y (AOI211XL)
+   0.071    2.989 ^ _077629_/Y (NAND3BXL)
+   0.173    3.162 v _111485_/Y (AOI33XL)
+   0.139    3.301 ^ _111541_/Y (OAI21X1)
+   0.111    3.412 v _111563_/Y (NAND3X1)
+   0.070    3.482 ^ _111585_/Y (OAI21X1)
+   0.154    3.637 v _111640_/Y (AOI33XL)
+   0.099    3.736 ^ _111663_/Y (NAND2BX1)
+   0.059    3.795 v _111674_/Y (AOI21X1)
+   0.138    3.932 ^ _111718_/Y (OAI31X1)
+   0.218    4.151 v _111862_/Y (AOI31X1)
+   0.199    4.349 ^ _111896_/Y (OAI31X1)
+   0.189    4.539 v _111940_/Y (AOI31X1)
+   0.166    4.705 ^ _111985_/Y (OAI31X1)
+   0.153    4.857 v _112208_/Y (AOI31X1)
+   0.169    5.026 ^ _112363_/Y (OAI32X1)
+   0.209    5.235 v _112407_/Y (AOI32X1)
+   0.235    5.470 ^ _112452_/Y (OAI31X1)
+   0.248    5.718 v _112496_/Y (AOI32X1)
+   0.228    5.946 ^ _113007_/Y (OAI31X1)
+   0.208    6.155 v _091999_/Y (AOI31X1)
+   0.202    6.356 ^ _092004_/Y (OAI31X1)
+   0.161    6.518 v _092017_/Y (AOI31X1)
+   0.170    6.687 ^ _092024_/Y (OAI31X1)
+   0.179    6.866 v _092028_/Y (AOI32X1)
+   0.175    7.042 ^ _092036_/Y (OAI31X1)
+   0.171    7.212 v _092077_/Y (AOI31X1)
+   0.183    7.396 ^ _099542_/Y (OAI31X1)
+   0.130    7.525 v _099583_/Y (AOI31X1)
+   0.075    7.601 ^ _099636_/Y (OAI21X1)
+   0.046    7.647 ^ _099638_/Y (AND2X1)
+   0.074    7.720 ^ _099643_/Y (XNOR3X1)
+   0.076    7.796 v _099644_/Y (NAND2X1)
+   0.050    7.847 ^ _123111_/Y (NAND3BXL)
+   0.093    7.939 ^ _123112_/Y (AND3XL)
+   0.000    7.939 ^ _140113_/D (DFFHQX1)
+            7.939   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.812   10.812   clock network delay (propagated)
+   0.000   10.812   clock reconvergence pessimism
+           10.812 ^ _140113_/CK (DFFHQX1)
+  -0.033   10.779   library setup time
+           10.779   data required time
+-----------------------------------------------------------
+           10.779   data required time
+           -7.939   data arrival time
+-----------------------------------------------------------
+            2.839   slack (MET)
+
+
+wns max 0.00
+tns max 0.00
