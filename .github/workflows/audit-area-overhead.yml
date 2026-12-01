@@ -1,0 +1,27 @@
+name: Temporary audit of imported analysis files
+
+on:
+  push:
+    paths:
+      - ".github/workflows/audit-area-overhead.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scan source folder for identity and attribution strings
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/RohanCoderiiitb/Secure-AI-Accelerator-Design.git source
+          cd source
+          echo "=== Matches: author name, handle, institution, identity and attribution keywords ==="
+          grep -RniIE --binary-files=without-match \
+            'Rohan|RohanCoderiiitb|IIIT[[:space:]_-]*B|International Institute|Indian Institute|college|university|author(ed)?|copyright|created by|prepared by|©|ihs24|@gmail\.com|@iiit' \
+            area_overhead_analysis || true
+          echo "=== Files containing email / web profile links ==="
+          grep -RniIE --binary-files=without-match \
+            'mailto:|[[:alnum:]_.+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}|linkedin\.com/|github\.com/' \
+            area_overhead_analysis || true
