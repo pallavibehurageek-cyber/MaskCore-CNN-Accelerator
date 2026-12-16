@@ -1,0 +1,32 @@
+name: Temporary timing directory transfer
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/transfer-timing.yml
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import timing directory with its commit history
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git-subtree
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add timing-source https://github.com/RohanCoderiiitb/Secure-AI-Accelerator-Design.git
+          git fetch --filter=blob:none --no-tags timing-source main
+          git subtree split --prefix=timing timing-source/main -b timing-history
+          git subtree add --prefix=timing timing-source timing-history
+          git rm .github/workflows/transfer-timing.yml
+          git commit -m "Remove temporary timing transfer workflow"
+          git push origin HEAD:main
