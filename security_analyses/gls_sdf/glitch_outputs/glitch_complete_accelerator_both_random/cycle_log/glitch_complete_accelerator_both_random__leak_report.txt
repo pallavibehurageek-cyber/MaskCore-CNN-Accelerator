@@ -1,0 +1,548 @@
+Cycle-by-cycle leak report: glitch_complete_accelerator_both_random.npz
+Power model : gate-level FreePDK45, SDF delays: glitches included; switching + cell internal energy
+Traces      : 20000 fixed + 20000 random
+Threshold   : |t| > 4.5
+
+P_reg     max |t| 1st order   5.35 (cycle  50)   2nd order univariate   6.87 (cycle  41)
+P_comb    max |t| 1st order   6.85 (cycle  43)   2nd order univariate   3.11 (cycle 125)
+P_tot     max |t| 1st order   6.44 (cycle  43)   2nd order univariate   3.47 (cycle 125)
+P_func    max |t| 1st order   3.36 (cycle  26)   2nd order univariate   4.13 (cycle  48)
+P_glitch  max |t| 1st order  10.13 (cycle  34)   2nd order univariate   3.30 (cycle  28)
+P_switch  max |t| 1st order   7.12 (cycle  43)   2nd order univariate   3.92 (cycle  28)
+P_internal max |t| 1st order   5.23 (cycle  43)   2nd order univariate   3.78 (cycle  40)
+P_tot     max |t| bivariate   7.54 (cycles 57 and 58)
+
+58 cycle(s) cross |t| = 4.5:
+
+cycle 6: P_tot bivariate 4.9 with cycle 87
+   energy fixed / random (fJ): P_reg 66158.9 / 66157.9, P_comb 917.3 / 915.5, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    -0.06 /    2.54
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_load_ctrl                                 1.95 /   -1.16
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+
+cycle 23: P_glitch 1st 4.8
+   energy fixed / random (fJ): P_reg 66161.8 / 66162.3, P_comb 1470.7 / 1465.6, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    13.02 /    2.15
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+      u_rqs                                      -0.74 /    1.49
+
+cycle 24: P_glitch 1st 5.8
+   energy fixed / random (fJ): P_reg 66251.6 / 66252.3, P_comb 2793.4 / 2787.6, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     7.70 /    6.21
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+      u_rqs                                      -0.74 /    1.49
+
+cycle 25: P_tot bivariate 5.5 with cycle 26
+   energy fixed / random (fJ): P_reg 66236.2 / 66236.6, P_comb 1501.3 / 1496.3, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    12.46 /    5.66
+      u_load_ctrl                                -0.92 /   -2.76
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_fl_gbm                                   -1.67 /   -1.80
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+
+cycle 26: P_glitch 1st 6.1; P_tot bivariate 5.5 with cycle 25
+   energy fixed / random (fJ): P_reg 66259.6 / 66260.3, P_comb 4874.1 / 4870.2, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     4.15 /    1.43
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+      u_rqs                                      -0.74 /    1.49
+
+cycle 27: P_glitch 1st 5.6; P_switch 1st 4.7
+   energy fixed / random (fJ): P_reg 66243.8 / 66244.1, P_comb 1469.8 / 1463.6, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.29 /    8.06
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_fl_gbm                                   -0.11 /   -2.01
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+
+cycle 28: P_comb 1st 5.3; P_tot 1st 4.7; P_glitch 1st 8.0; P_switch 1st 5.4
+   energy fixed / random (fJ): P_reg 66244.4 / 66244.8, P_comb 2864.9 / 2857.0, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     6.65 /    2.01
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_load_ctrl                                 2.20 /    1.68
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+
+cycle 29: P_switch 1st 5.3; P_tot bivariate 5.9 with cycle 30
+   energy fixed / random (fJ): P_reg 66241.7 / 66242.0, P_comb 1486.9 / 1480.9, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.18 /    2.46
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_load_ctrl                                -0.01 /    1.98
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+
+cycle 30: P_glitch 1st 6.3; P_tot bivariate 5.9 with cycle 29
+   energy fixed / random (fJ): P_reg 66274.5 / 66274.7, P_comb 6653.3 / 6647.5, glitch share 2 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     5.40 /   -0.12
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_fl_gbm                                    1.56 /   -1.30
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+
+cycle 31: P_glitch 1st 5.1; P_switch 1st 5.0; P_tot bivariate 6.6 with cycle 32
+   energy fixed / random (fJ): P_reg 66252.1 / 66252.7, P_comb 1466.9 / 1460.7, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.62 /    1.51
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_fl_gbm                                    0.03 /   -1.94
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_load_ctrl                                -0.35 /   -1.70
+
+cycle 32: P_reg 1st -5.3; P_comb 1st 5.9; P_glitch 1st 5.9; P_tot bivariate 6.6 with cycle 31
+   energy fixed / random (fJ): P_reg 66200.3 / 66202.3, P_comb 1379.9 / 1371.8, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     8.93 /    1.47
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+      u_rqs                                      -0.74 /    1.49
+
+cycle 33: P_comb 1st 5.8; P_tot 1st 5.6; P_glitch 1st 5.2; P_switch 1st 6.1; P_internal 1st 4.7
+   energy fixed / random (fJ): P_reg 66133.6 / 66133.2, P_comb 1323.4 / 1315.2, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    14.83 /    3.39
+      u_array/g_row[0].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[3].g_col[0].pe_inst           0.42 /   -1.73
+      u_array/g_row[3].g_col[1].pe_inst          -0.53 /    1.51
+      u_rqs                                      -0.74 /    1.49
+
+cycle 34: P_glitch 1st 10.1; P_switch 1st 6.5
+   energy fixed / random (fJ): P_reg 66829.6 / 66829.6, P_comb 3044.1 / 3036.8, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    15.82 /    4.28
+      u_array/g_row[2].g_col[3].pe_inst          -2.55 /   -1.20
+      u_array/g_row[2].g_col[1].pe_inst          -0.55 /    1.66
+      u_rqs                                      -0.74 /    1.49
+      u_array/g_row[3].g_col[1].pe_inst          -0.61 /   -1.49
+
+cycle 36: P_comb 1st 6.6; P_tot 1st 6.1; P_glitch 1st 5.9; P_switch 1st 6.9; P_internal 1st 4.8
+   energy fixed / random (fJ): P_reg 66146.5 / 66146.5, P_comb 1422.7 / 1413.4, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    15.57 /    6.38
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+      u_array/g_row[4].g_col[1].pe_inst          -0.53 /    1.52
+
+cycle 37: P_comb 1st 5.3; P_tot 1st 5.1; P_glitch 1st 8.5; P_switch 1st 5.9
+   energy fixed / random (fJ): P_reg 66242.2 / 66242.1, P_comb 7174.0 / 7165.0, glitch share 2 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     9.20 /    1.44
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+      u_array/g_row[4].g_col[1].pe_inst          -0.53 /    1.52
+
+cycle 38: P_switch 1st 4.7
+   energy fixed / random (fJ): P_reg 66236.2 / 66236.2, P_comb 1506.7 / 1500.5, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    10.09 /    2.62
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+      u_array/g_row[4].g_col[1].pe_inst          -0.53 /    1.52
+
+cycle 39: P_comb 1st 5.1; P_glitch 1st 7.1; P_switch 1st 4.8
+   energy fixed / random (fJ): P_reg 66259.0 / 66259.6, P_comb 2819.7 / 2812.2, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     5.72 /    2.27
+      u_load_ctrl                                 2.76 /    2.20
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+
+cycle 40: P_glitch 1st 5.1; P_switch 1st 4.9; P_tot bivariate 5.0 with cycle 41
+   energy fixed / random (fJ): P_reg 66244.6 / 66244.2, P_comb 1474.2 / 1468.1, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.91 /   11.16
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+      u_array/g_row[4].g_col[1].pe_inst          -0.53 /    1.52
+
+cycle 41: P_reg 2nd 6.9; P_glitch 1st 6.0; P_tot bivariate 5.0 with cycle 40
+   energy fixed / random (fJ): P_reg 66243.2 / 66243.6, P_comb 4862.9 / 4859.0, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     6.59 /   -0.00
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+      u_array/g_row[4].g_col[1].pe_inst          -0.53 /    1.52
+
+cycle 42: P_tot bivariate 4.6 with cycle 50
+   energy fixed / random (fJ): P_reg 66242.3 / 66242.2, P_comb 1483.9 / 1479.1, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     8.36 /   -1.52
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+      u_array/g_row[4].g_col[1].pe_inst          -0.53 /    1.52
+
+cycle 43: P_comb 1st 6.8; P_tot 1st 6.4; P_glitch 1st 8.5; P_switch 1st 7.1; P_internal 1st 5.2
+   energy fixed / random (fJ): P_reg 66275.1 / 66274.9, P_comb 2972.0 / 2961.8, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     5.13 /    4.84
+      u_load_ctrl                                 4.53 /    0.57
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+
+cycle 45: P_glitch 1st 6.3; P_tot bivariate 4.5 with cycle 136
+   energy fixed / random (fJ): P_reg 66203.0 / 66202.7, P_comb 1376.7 / 1370.9, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    10.61 /    3.45
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+      u_load_ctrl                                -0.04 /   -1.59
+
+cycle 46: P_glitch 1st 4.5
+   energy fixed / random (fJ): P_reg 66132.6 / 66132.5, P_comb 1318.5 / 1314.7, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    12.65 /    1.85
+      u_array/g_row[1].g_col[1].pe_inst           0.53 /   -2.51
+      u_load_ctrl                                -1.27 /   -1.84
+      u_array/g_row[0].g_col[1].pe_inst           1.80 /    0.69
+      u_array/g_row[4].g_col[0].pe_inst           0.42 /   -1.72
+
+cycle 47: P_glitch 1st 8.7; P_switch 1st 6.0
+   energy fixed / random (fJ): P_reg 66822.6 / 66823.0, P_comb 3032.3 / 3025.3, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    17.58 /    6.94
+      u_array/g_row[3].g_col[3].pe_inst          -2.56 /   -1.19
+      u_array/g_row[0].g_col[0].pe_inst           0.82 /   -1.87
+      u_array/g_row[3].g_col[1].pe_inst          -0.56 /    1.61
+      u_array/g_row[4].g_col[1].pe_inst          -0.61 /   -1.51
+
+cycle 50: P_reg 1st -5.4; P_comb 1st 5.3; P_glitch 1st 5.6; P_tot bivariate 4.6 with cycle 42
+   energy fixed / random (fJ): P_reg 66241.1 / 66243.1, P_comb 2966.7 / 2958.9, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     5.77 /   -0.45
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 51: P_glitch 1st 5.7; P_switch 1st 4.7
+   energy fixed / random (fJ): P_reg 66235.7 / 66235.9, P_comb 1558.3 / 1552.1, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    12.53 /   -0.63
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 52: P_glitch 1st 5.5
+   energy fixed / random (fJ): P_reg 66258.4 / 66259.3, P_comb 5786.4 / 5779.4, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     4.72 /    2.08
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 53: P_comb 1st 5.8; P_tot 1st 5.4; P_glitch 1st 5.9; P_switch 1st 6.1
+   energy fixed / random (fJ): P_reg 66244.6 / 66244.6, P_comb 1525.7 / 1517.8, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    15.24 /    2.46
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_fl_gbm                                   -0.91 /    2.29
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+
+cycle 54: P_glitch 1st 7.2; P_switch 1st 5.4
+   energy fixed / random (fJ): P_reg 66244.6 / 66244.2, P_comb 2756.4 / 2750.1, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     8.43 /    0.62
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 55: P_comb 1st 5.6; P_tot 1st 5.2; P_glitch 1st 5.4; P_switch 1st 6.0
+   energy fixed / random (fJ): P_reg 66242.8 / 66242.7, P_comb 1537.2 / 1529.3, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    15.62 /    3.86
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 56: P_comb 1st 4.8; P_glitch 1st 6.7; P_switch 1st 6.0; P_tot bivariate 4.9 with cycle 41
+   energy fixed / random (fJ): P_reg 66275.0 / 66275.2, P_comb 4714.8 / 4706.7, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     6.98 /    1.78
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 57: P_tot bivariate 7.5 with cycle 58
+   energy fixed / random (fJ): P_reg 66253.2 / 66253.7, P_comb 1516.3 / 1510.5, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.10 /    4.33
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 58: P_glitch 1st 5.7; P_tot bivariate 7.5 with cycle 57
+   energy fixed / random (fJ): P_reg 66201.8 / 66203.2, P_comb 1430.3 / 1424.8, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    10.84 /    1.70
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_load_ctrl                                -1.33 /   -2.09
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+
+cycle 59: P_glitch 1st 5.9
+   energy fixed / random (fJ): P_reg 66133.0 / 66133.7, P_comb 1345.7 / 1340.3, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    12.42 /    3.41
+      u_array/g_row[0].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[2].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[0].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[0].g_col[3].pe_inst          -1.91 /    0.87
+
+cycle 60: P_glitch 1st 5.1
+   energy fixed / random (fJ): P_reg 66826.1 / 66826.7, P_comb 3032.1 / 3027.5, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    13.83 /    0.63
+      u_array/g_row[4].g_col[3].pe_inst          -2.55 /   -1.19
+      u_array/g_row[0].g_col[2].pe_inst           0.33 /   -2.26
+      u_array/g_row[1].g_col[0].pe_inst           0.80 /   -1.86
+      u_load_ctrl                                -1.72 /   -0.26
+
+cycle 62: P_glitch 1st 4.7
+   energy fixed / random (fJ): P_reg 66146.9 / 66147.2, P_comb 1420.4 / 1415.8, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    13.53 /    6.70
+      u_array/g_row[1].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[0].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[3].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[1].g_col[2].pe_inst           1.92 /   -0.54
+
+cycle 65: P_comb 1st 5.6; P_tot 1st 5.1; P_glitch 1st 6.7; P_switch 1st 6.5; P_tot bivariate 5.9 with cycle 71
+   energy fixed / random (fJ): P_reg 66259.1 / 66259.2, P_comb 3013.4 / 3005.3, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     8.80 /    0.90
+      u_array/g_row[1].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[0].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[3].g_col[1].pe_inst           0.53 /   -2.50
+      u_fl_gbm                                    0.60 /    2.24
+
+cycle 66: P_glitch 1st 5.5
+   energy fixed / random (fJ): P_reg 66244.2 / 66244.3, P_comb 1525.4 / 1519.8, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.69 /    4.68
+      u_array/g_row[1].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[0].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[3].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[1].g_col[2].pe_inst           1.92 /   -0.54
+
+cycle 67: P_glitch 1st 6.6
+   energy fixed / random (fJ): P_reg 66242.8 / 66243.0, P_comb 6770.1 / 6763.4, glitch share 2 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     9.03 /   -2.99
+      u_array/g_row[1].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[0].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[3].g_col[1].pe_inst           0.53 /   -2.50
+      u_load_ctrl                                -1.62 /   -2.19
+
+cycle 68: P_comb 1st 4.5; P_glitch 1st 6.6; P_switch 1st 4.9; P_tot bivariate 6.1 with cycle 69
+   energy fixed / random (fJ): P_reg 66240.3 / 66240.7, P_comb 1531.8 / 1525.5, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    12.09 /    0.20
+      u_array/g_row[1].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[0].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[3].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[1].g_col[2].pe_inst           1.92 /   -0.54
+
+cycle 69: P_tot bivariate 6.1 with cycle 68
+   energy fixed / random (fJ): P_reg 66273.7 / 66274.0, P_comb 2947.4 / 2946.0, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     7.59 /   -0.05
+      u_array/g_row[1].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[0].g_col[4].pe_inst          -1.02 /   -2.58
+      u_load_ctrl                                -2.51 /    1.97
+      u_array/g_row[3].g_col[1].pe_inst           0.53 /   -2.50
+
+cycle 71: P_comb 1st 5.6; P_tot 1st 5.2; P_glitch 1st 7.8; P_switch 1st 5.8; P_tot bivariate 5.9 with cycle 65
+   energy fixed / random (fJ): P_reg 66202.4 / 66202.5, P_comb 1429.6 / 1421.7, glitch share 0 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    13.22 /    1.77
+      u_array/g_row[1].g_col[0].pe_inst          -1.90 /    2.65
+      u_array/g_row[0].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[3].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[1].g_col[2].pe_inst           1.92 /   -0.54
+
+cycle 73: P_glitch 1st 7.1
+   energy fixed / random (fJ): P_reg 66822.9 / 66822.7, P_comb 3023.9 / 3019.2, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    10.68 /    4.49
+      u_array/g_row[1].g_col[2].pe_inst           0.36 /   -2.23
+      u_array/g_row[0].g_col[4].pe_inst          -1.01 /    2.15
+      u_array/g_row[2].g_col[0].pe_inst           0.81 /   -1.90
+      u_array/g_row[0].g_col[2].pe_inst          -1.73 /    0.93
+
+cycle 75: P_glitch 1st 5.5; P_switch 1st 4.6
+   energy fixed / random (fJ): P_reg 66148.4 / 66148.3, P_comb 1423.7 / 1417.9, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    14.25 /    6.25
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[2].g_col[2].pe_inst           1.91 /   -0.55
+
+cycle 76: P_tot bivariate 4.8 with cycle 82
+   energy fixed / random (fJ): P_reg 66244.1 / 66244.0, P_comb 2937.4 / 2933.5, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     8.38 /    7.09
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_load_ctrl                                -0.60 /   -2.36
+
+cycle 77: P_switch 1st 4.7; P_tot bivariate 7.3 with cycle 78
+   energy fixed / random (fJ): P_reg 66235.6 / 66235.3, P_comb 1554.9 / 1549.6, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.42 /    1.35
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[2].g_col[2].pe_inst           1.91 /   -0.55
+
+cycle 78: P_glitch 1st 5.8; P_switch 1st 5.2; P_tot bivariate 7.3 with cycle 77
+   energy fixed / random (fJ): P_reg 66259.9 / 66259.3, P_comb 4954.4 / 4948.6, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     7.55 /    3.10
+      u_load_ctrl                                 0.29 /   -4.14
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+
+cycle 79: P_switch 1st 5.0
+   energy fixed / random (fJ): P_reg 66245.6 / 66245.5, P_comb 1527.3 / 1521.5, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    13.70 /    0.19
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[2].g_col[2].pe_inst           1.91 /   -0.55
+
+cycle 80: P_comb 1st 4.8; P_tot 1st 4.6; P_glitch 1st 6.8; P_switch 1st 5.4
+   energy fixed / random (fJ): P_reg 66245.4 / 66245.1, P_comb 3013.3 / 3006.5, glitch share 1 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     8.81 /    6.51
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[2].g_col[2].pe_inst           1.91 /   -0.55
+
+cycle 81: P_glitch 1st 5.3
+   energy fixed / random (fJ): P_reg 66242.2 / 66242.2, P_comb 1536.2 / 1530.9, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    13.57 /    2.80
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[2].g_col[2].pe_inst           1.91 /   -0.55
+
+cycle 82: P_tot bivariate 4.8 with cycle 76
+   energy fixed / random (fJ): P_reg 66275.8 / 66275.3, P_comb 5981.8 / 5977.9, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     4.37 /   -0.21
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[2].g_col[2].pe_inst           1.91 /   -0.55
+
+cycle 83: P_glitch 1st 5.1; P_switch 1st 5.2; P_tot bivariate 6.2 with cycle 84
+   energy fixed / random (fJ): P_reg 66253.2 / 66252.6, P_comb 1522.8 / 1516.4, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    12.75 /    7.12
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+      u_array/g_row[2].g_col[2].pe_inst           1.91 /   -0.55
+
+cycle 84: P_tot 1st 5.0; P_glitch 1st 6.3; P_switch 1st 5.7; P_tot bivariate 6.2 with cycle 83
+   energy fixed / random (fJ): P_reg 66203.8 / 66202.6, P_comb 1431.4 / 1425.2, glitch share 0 %
+   -> P_tot leaks but the glitch-free part (P_func) does not: this leak comes from GLITCHES
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    12.66 /    4.33
+      u_load_ctrl                                 0.27 /   -2.68
+      u_array/g_row[2].g_col[0].pe_inst          -1.88 /    2.64
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /   -2.58
+      u_array/g_row[4].g_col[1].pe_inst           0.53 /   -2.50
+
+cycle 86: P_glitch 1st 5.7
+   energy fixed / random (fJ): P_reg 66816.4 / 66816.5, P_comb 3000.4 / 2997.8, glitch share 0 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    11.08 /    6.07
+      u_load_ctrl                                -2.36 /   -3.26
+      u_array/g_row[2].g_col[2].pe_inst           0.35 /   -2.20
+      u_array/g_row[1].g_col[4].pe_inst          -1.02 /    2.17
+      u_array/g_row[3].g_col[0].pe_inst           0.80 /   -1.89
+
+cycle 87: P_tot bivariate 4.9 with cycle 6
+   energy fixed / random (fJ): P_reg 69959.1 / 69958.4, P_comb 4058.5 / 4050.7, glitch share 4 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                    15.83 /    5.28
+      u_array/g_row[0].g_col[4].pe_inst           1.66 /   -2.21
+      u_array/g_row[2].g_col[0].pe_inst           0.50 /    2.10
+      u_rqs                                      -0.74 /    1.49
+      u_array/g_row[1].g_col[2].pe_inst          -1.38 /    0.01
+
+cycle 91: P_tot bivariate 4.9 with cycle 84
+   energy fixed / random (fJ): P_reg 65949.7 / 65949.5, P_comb 1564.8 / 1558.9, glitch share 1 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     0.01 /    2.77
+      u_array/g_row[3].g_col[0].pe_inst          -1.87 /    2.63
+      u_array/g_row[2].g_col[4].pe_inst          -1.03 /   -2.58
+      u_array/g_row[3].g_col[2].pe_inst           1.92 /   -0.54
+      u_array/g_row[3].g_col[3].pe_inst          -1.90 /    0.87
+
+cycle 135: P_tot bivariate 4.6 with cycle 56
+   energy fixed / random (fJ): P_reg 83582.5 / 83585.4, P_comb 17285.8 / 17282.7, glitch share 3 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     0.01 /    2.77
+      u_array/g_row[3].g_col[0].pe_inst          -1.87 /    2.63
+      u_array/g_row[2].g_col[4].pe_inst          -1.03 /   -2.58
+      u_psum_accum                               -0.68 /    2.20
+      u_array/g_row[3].g_col[2].pe_inst           1.92 /   -0.54
+
+cycle 136: P_tot bivariate 4.5 with cycle 45
+   energy fixed / random (fJ): P_reg 83613.3 / 83608.4, P_comb 18123.7 / 18126.6, glitch share 4 %
+   blocks with the largest |t| in this cycle (1st / 2nd order):
+      u_fl_gb                                     0.01 /    2.77
+      u_array/g_row[3].g_col[0].pe_inst          -1.87 /    2.63
+      u_array/g_row[2].g_col[4].pe_inst          -1.03 /   -2.58
+      u_psum_accum                               -0.68 /    2.20
+      u_array/g_row[3].g_col[2].pe_inst           1.92 /   -0.54

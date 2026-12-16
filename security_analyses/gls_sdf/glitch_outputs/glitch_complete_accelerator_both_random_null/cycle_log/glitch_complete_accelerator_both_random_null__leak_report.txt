@@ -1,0 +1,13 @@
+Cycle-by-cycle leak report: glitch_complete_accelerator_both_random_null.npz
+Power model : gate-level FreePDK45, SDF delays: glitches included
+Traces      : 20000 fixed + 20000 random  (NULL dataset: every |t| should stay below 4.5)
+Threshold   : |t| > 4.5
+
+P_reg     max |t| 1st order   3.47 (cycle  60)   2nd order univariate   2.99 (cycle 125)
+P_comb    max |t| 1st order   2.31 (cycle  62)   2nd order univariate   3.08 (cycle  84)
+P_tot     max |t| 1st order   2.42 (cycle  62)   2nd order univariate   3.05 (cycle 140)
+P_func    max |t| 1st order   2.70 (cycle  42)   2nd order univariate   2.96 (cycle 142)
+P_glitch  max |t| 1st order   2.79 (cycle 124)   2nd order univariate   3.21 (cycle 104)
+P_tot     max |t| bivariate   4.16 (cycles 88 and 119)
+
+No cycle crosses |t| = 4.5 in any test.

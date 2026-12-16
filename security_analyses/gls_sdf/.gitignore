@@ -1,0 +1,6 @@
+pdk/
+build/
+glitch_traces/
+selftest/*.vvp
+selftest/*_icarus.sdf
+__pycache__/

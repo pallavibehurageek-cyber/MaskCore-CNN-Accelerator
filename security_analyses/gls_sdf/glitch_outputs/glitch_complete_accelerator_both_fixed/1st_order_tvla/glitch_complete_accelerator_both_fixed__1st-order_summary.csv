@@ -1,0 +1,4 @@
+npz,dut,mode,target,proxy,n_fixed,n_random,cycles,threshold,max_abs_t,argmax_cycle,n_leaking,n_confirmed
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,P_reg,20000,20000,167,4.500,5.4022,50,2,0
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,P_comb,20000,20000,167,4.500,6.8461,43,15,1
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,P_tot,20000,20000,167,4.500,6.4286,43,11,0

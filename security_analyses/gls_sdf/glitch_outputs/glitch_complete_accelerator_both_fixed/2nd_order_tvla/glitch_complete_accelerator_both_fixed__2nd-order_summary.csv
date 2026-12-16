@@ -1,0 +1,10 @@
+npz,dut,mode,target,order,proxy,n_fixed,n_random,cycles,threshold,max_abs_t,argmax_cycle,n_leaking,n_confirmed
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,1,P_reg,20000,20000,167,4.500,5.4022,50,2,0
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,1,P_comb,20000,20000,167,4.500,6.8461,43,15,1
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,1,P_tot,20000,20000,167,4.500,6.4286,43,11,0
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,2,P_reg,20000,20000,167,4.500,11.6198,91,6,3
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,2,P_comb,20000,20000,167,4.500,19.8588,92,10,4
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,2,P_tot,20000,20000,167,4.500,19.5497,92,9,2
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,2-bivariate,P_reg,20000,20000,13861,4.500,12.8791,92-95,66,7
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,2-bivariate,P_comb,20000,20000,13861,4.500,21.3059,91-92,57,14
+/home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_traces/glitch_complete_accelerator_both_fixed.npz,flexnn_top_protected,tvla,wt,2-bivariate,P_tot,20000,20000,13861,4.500,20.1148,91-92,51,13
