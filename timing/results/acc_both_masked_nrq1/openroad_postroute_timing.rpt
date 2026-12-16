@@ -1,0 +1,105 @@
+Startpoint: u_rqs.g_core[0].u_core.ct[6][2]_reg
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_rqs.g_core[0].u_core.g_mul_p.ph1q[25]_reg
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: slow
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   2.814    2.814   clock network delay (propagated)
+   0.000    2.814 ^ u_rqs.g_core[0].u_core.ct[6][2]_reg/CK (DFFHQX8)
+   0.376    3.190 ^ u_rqs.g_core[0].u_core.ct[6][2]_reg/Q (DFFHQX8)
+   0.218    3.408 ^ wire1674/Y (CLKBUFX20)
+   0.387    3.795 ^ _22212_/Y (NOR3BX4)
+   0.239    4.033 ^ rebuffer5409/Y (BUFX6)
+   0.124    4.158 ^ wire1386/Y (CLKBUFX20)
+   0.177    4.335 v _22233_/Y (NAND2X4)
+   0.163    4.498 ^ _22237_/Y (OAI21X4)
+   0.225    4.723 ^ rebuffer2343/Y (BUFX4)
+   0.251    4.974 ^ fanout861/Y (BUFX16)
+   0.280    5.254 v _23295_/Y (NAND4X4)
+   0.236    5.491 v _23298_/Y (NOR2BX2)
+   0.108    5.598 ^ _23299_/Y (NAND2BX1)
+   0.168    5.767 v _23306_/Y (NAND2X2)
+   0.263    6.030 v _23310_/Y (XNOR2X1)
+   0.265    6.295 ^ _23312_/Y (XNOR2X1)
+   0.312    6.606 v _23342_/Y (XNOR2X1)
+   0.287    6.893 ^ _23344_/Y (XNOR2X1)
+   0.245    7.138 v _23368_/Y (CLKXOR2X1)
+   0.197    7.334 v _23397_/Y (XNOR2X1)
+   0.227    7.562 v _23398_/Y (OR2X2)
+   0.252    7.814 v _23400_/Y (AO21X2)
+   0.264    8.078 v _23403_/Y (AO21X2)
+   0.218    8.296 v _23406_/Y (OAI2BB1X4)
+   0.215    8.511 ^ _23409_/Y (AOI21X4)
+   0.208    8.719 v _23411_/Y (OAI21X4)
+   0.178    8.897 ^ _23413_/Y (AOI21X2)
+   0.210    9.107 ^ _23414_/Y (OR2X2)
+   0.169    9.277 v _23415_/Y (NAND2X2)
+   0.179    9.456 ^ _23417_/Y (AOI21X2)
+   0.124    9.580 v _23419_/Y (AOI21X4)
+   0.234    9.813 ^ _23421_/Y (AOI211X4)
+   0.146    9.960 v _23422_/Y (AOI21X4)
+   0.284   10.243 v _23425_/Y (OR2X2)
+   0.211   10.455 ^ _23427_/Y (AOI21X1)
+   0.171   10.626 v _23428_/Y (AOI21X4)
+   0.274   10.900 v _23432_/Y (OR2X2)
+   0.202   11.102 ^ _23434_/Y (AOI21X2)
+   0.165   11.267 v _23435_/Y (AOI21X4)
+   0.306   11.574 v _23436_/Y (AOI2BB1X4)
+   0.183   11.757 ^ _23437_/Y (NOR2X2)
+   0.203   11.960 v _23441_/Y (OAI21X4)
+   0.218   12.177 ^ _23445_/Y (AOI21X2)
+   0.183   12.360 v _23446_/Y (AOI21X1)
+   0.261   12.621 ^ _23447_/Y (XNOR2X1)
+   0.000   12.621 ^ u_rqs.g_core[0].u_core.g_mul_p.ph1q[25]_reg/D (DFFHQX1)
+           12.621   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   2.756   12.756   clock network delay (propagated)
+   0.000   12.756   clock reconvergence pessimism
+           12.756 ^ u_rqs.g_core[0].u_core.g_mul_p.ph1q[25]_reg/CK (DFFHQX1)
+  -0.103   12.654   library setup time
+           12.654   data required time
+-----------------------------------------------------------
+           12.654   data required time
+          -12.621   data arrival time
+-----------------------------------------------------------
+            0.032   slack (MET)
+
+
+Startpoint: u_rqs.g_core[0].u_core.u_pw.g_r.s[3][13]_reg
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_rqs.g_core[0].u_core.u_pw.g_r.s[4][13]_reg
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+Corner: fast
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.733    0.733   clock network delay (propagated)
+   0.000    0.733 ^ u_rqs.g_core[0].u_core.u_pw.g_r.s[3][13]_reg/CK (DFFHQX1)
+   0.058    0.791 v u_rqs.g_core[0].u_core.u_pw.g_r.s[3][13]_reg/Q (DFFHQX1)
+   0.000    0.791 v u_rqs.g_core[0].u_core.u_pw.g_r.s[4][13]_reg/D (DFFHQX1)
+            0.791   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.737    0.737   clock network delay (propagated)
+  -0.001    0.735   clock reconvergence pessimism
+            0.735 ^ u_rqs.g_core[0].u_core.u_pw.g_r.s[4][13]_reg/CK (DFFHQX1)
+   0.005    0.741   library hold time
+            0.741   data required time
+-----------------------------------------------------------
+            0.741   data required time
+           -0.791   data arrival time
+-----------------------------------------------------------
+            0.050   slack (MET)
+
+
+wns max 0.00
+tns max 0.00
