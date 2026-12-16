@@ -19,8 +19,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y git-subtree
+          curl -fsSL https://raw.githubusercontent.com/git/git/master/contrib/subtree/git-subtree.sh -o /usr/local/bin/git-subtree
+          sudo chmod +x /usr/local/bin/git-subtree
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add timing-source https://github.com/RohanCoderiiitb/Secure-AI-Accelerator-Design.git
