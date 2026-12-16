@@ -26,7 +26,7 @@ jobs:
           git remote add timing-source https://github.com/RohanCoderiiitb/Secure-AI-Accelerator-Design.git
           git fetch --filter=blob:none --no-tags timing-source main
           git subtree split --prefix=timing timing-source/main -b timing-history
-          git subtree add --prefix=timing timing-source timing-history
+          git subtree add --prefix=timing . timing-history
           git rm .github/workflows/transfer-timing.yml
           git commit -m "Remove temporary timing transfer workflow"
           git push origin HEAD:main
