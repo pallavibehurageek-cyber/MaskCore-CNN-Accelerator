@@ -21,6 +21,7 @@
 //            systolic_array.sv systolic_array_wmask_shared.sv tb_func_wmask_shared.sv
 //   vvp func.vvp [+NTILES=200] [+SEED=1]
 // Geometry: -Ptb_func_wmask_shared.ROWS=8 -Ptb_func_wmask_shared.COLS=8
+// Attached selected-mask array: add -DWMASK_SELECTED_ROW_INTERFACE
 //=====================================================================
 module tb_func_wmask_shared;
     parameter N    = 8;
@@ -46,6 +47,18 @@ module tb_func_wmask_shared;
     wire [ROWS*N-1:0]    ao_ref, ao_dut;
     wire [ROWS-1:0]      va_ref, va_dut;
 
+`ifdef WMASK_SELECTED_ROW_INTERFACE
+    wire [SW-1:0]        r_dut;
+    wire [COLS*SW-1:0]   wt_flat_m;
+    genvar gs;
+    generate
+        for (gs = 0; gs < COLS; gs = gs + 1) begin : g_selected_mask
+            assign wt_flat_m[gs*SW +: SW] =
+                {{(SW-N){wt_flat[gs*N+N-1]}}, wt_flat[gs*N +: N]} - r_dut;
+        end
+    endgenerate
+`endif
+
 `ifdef WMASK_PREMASK
     // accelerator copy: weights arrive already masked, w - R of the row being loaded (the tb plays
     // the weight memory and load controller)
@@ -68,7 +81,9 @@ module tb_func_wmask_shared;
 
     systolic_array_wmask_shared #(.N(N), .ACCW(ACCW), .ROWS(ROWS), .COLS(COLS)) u_dut (
         .clk(clk), .reset_n(reset_n), .mask_en(mask_en), .mask_refresh(mask_refresh),
-`ifdef WMASK_PREMASK
+`ifdef WMASK_SELECTED_ROW_INTERFACE
+        .wt_load(wt_load), .wt_flat(wt_flat_m), .r_sel_out(r_dut),
+`elsif WMASK_PREMASK
         .wt_load(wt_load), .wt_flat(wt_flat_m), .r_out(r_dut),
 `else
         .wt_load(wt_load), .wt_flat(wt_flat),
