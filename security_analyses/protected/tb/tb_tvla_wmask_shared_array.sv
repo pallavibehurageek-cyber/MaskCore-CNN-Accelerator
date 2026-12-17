@@ -41,6 +41,7 @@ module tb_tvla_wmask_shared_array;
     parameter COLS = 5;
 
     localparam real CLK_NS = 10.0;
+    localparam SW = 2*N + $clog2(ROWS);
 
     localparam STREAM_LEN = 4;
     localparam CAPTURE    = STREAM_LEN + ROWS + COLS;
@@ -49,6 +50,10 @@ module tb_tvla_wmask_shared_array;
     reg                      clk = 1'b0;
     reg                      reset_n, wt_load, mask_refresh;
     reg  [COLS*N-1:0]        wt_flat;
+`ifdef WMASK_SELECTED_ROW_INTERFACE
+    reg  [COLS*SW-1:0]       wt_flat_share;
+    wire [SW-1:0]            r_sel_out;
+`endif
     reg  [ROWS-1:0]          valid_act_in;
     reg  [ROWS*N-1:0]        act_flat;
     wire [COLS*ACCW-1:0]     ps_o;
@@ -56,7 +61,7 @@ module tb_tvla_wmask_shared_array;
     wire [ROWS*N-1:0]        ao;
     wire [ROWS-1:0]          valid_act_out;
 
-    integer MASK_OFF_I, FIXSEED_I, DUMP_SHADOW_I, DUMP_OUT_I;
+    integer MASK_OFF_I, FIXSEED_I, DUMP_SHADOW_I, DUMP_OUT_I, DUMP_RNG_I;
     integer fixseed_state;
     integer ACTSEED_I, actseed_state;     // +ACTS=fixed: one activation tile for every trace
     reg [8*8-1:0] ACTS_S;
@@ -66,11 +71,20 @@ module tb_tvla_wmask_shared_array;
 
     systolic_array_wmask_shared #(.N(N), .ACCW(ACCW), .ROWS(ROWS), .COLS(COLS)) u_dut (
         .clk(clk), .reset_n(reset_n), .mask_en(mask_en), .mask_refresh(mask_refresh),
+`ifdef WMASK_SELECTED_ROW_INTERFACE
+        .wt_load(wt_load), .wt_flat(wt_flat_share),
+        .valid_act_in(valid_act_in), .act_flat(act_flat),
+        .psum_flat({(COLS*ACCW){1'b0}}),
+        .psum_out(ps_o), .valid_sum_out(valid_sum_out),
+        .act_out(ao), .valid_act_out(valid_act_out),
+        .r_sel_out(r_sel_out));
+`else
         .wt_load(wt_load), .wt_flat(wt_flat),
         .valid_act_in(valid_act_in), .act_flat(act_flat),
         .psum_flat({(COLS*ACCW){1'b0}}),                       // single tile
         .psum_out(ps_o), .valid_sum_out(valid_sum_out),
         .act_out(ao), .valid_act_out(valid_act_out));
+`endif
 
     // ---- dump scope: PEs always; shadow / recombination on request ----
     genvar gr, gc;
@@ -92,6 +106,10 @@ module tb_tvla_wmask_shared_array;
                 #1;
                 if (DUMP_OUT_I != 0) $dumpvars(0, u_dut.g_out[gc].y);
             end
+        end
+        initial begin
+            #1;
+            if (DUMP_RNG_I != 0) $dumpvars(0, u_dut.u_mgen);
         end
     endgenerate
 
@@ -124,19 +142,28 @@ module tb_tvla_wmask_shared_array;
                 wt_load = 1'b1;
                 for (cc = 0; cc < COLS; cc = cc + 1) begin
                     tmp8 = cur_w[rr][cc];
+`ifdef WMASK_SELECTED_ROW_INTERFACE
+                    wt_flat_share[cc*SW +: SW] =
+                        {{(SW-N){tmp8[N-1]}}, tmp8} - r_sel_out;
+`else
                     wt_flat[cc*N +: N] = tmp8;
+`endif
                 end
                 @(posedge clk);
             end
             @(negedge clk);
             wt_load = 1'b0;
             wt_flat = {(COLS*N){1'b0}};
+`ifdef WMASK_SELECTED_ROW_INTERFACE
+            wt_flat_share = {(COLS*SW){1'b0}};
+`endif
         end
     endtask
 
     initial begin
         if (!$value$plusargs("DUMP_SHADOW=%d", DUMP_SHADOW_I)) DUMP_SHADOW_I = 0;
         if (!$value$plusargs("DUMP_OUT=%d",    DUMP_OUT_I))    DUMP_OUT_I    = 0;
+        if (!$value$plusargs("DUMP_RNG=%d",    DUMP_RNG_I))    DUMP_RNG_I    = 0;
     end
 
     initial begin
@@ -177,6 +204,9 @@ module tb_tvla_wmask_shared_array;
         wt_load      = 1'b0;
         mask_refresh = 1'b0;
         wt_flat      = {(COLS*N){1'b0}};
+`ifdef WMASK_SELECTED_ROW_INTERFACE
+        wt_flat_share = {(COLS*SW){1'b0}};
+`endif
         valid_act_in = {ROWS{1'b0}};
         act_flat     = {(ROWS*N){1'b0}};
         repeat (4) @(posedge clk);

@@ -431,6 +431,7 @@ clean:
 #   out/adla_outputs/complete_accelerator_<build>_<acts>/              ..._adla__statistic.png
 # Knobs: ACC_TRACES=10000  ACC_NRQ=1 (shared masked requantizer cores in the
 #        rq / both builds)  ACC_DOM_REG=1  SEED=1  PERM=500
+#        ARM=0..3  SALT=0 (RNG experiment compile-time settings)
 #        DUMP_TAIL (default 1 for ACTS=fixed, 0 for ACTS=random)
 #        FUNC_NTEST=100 LAT_NBURST=300 NTILES=200
 # =====================================================================
@@ -438,6 +439,8 @@ ACC_DIR      := $(ROOT)/protected_designs/complete_accelerator
 ACC_TRACES   ?= 10000
 ACC_NRQ      ?= 1
 ACC_DOM_REG  ?= 1
+ARM          ?= 0
+SALT         ?= 0
 FUNC_NTEST   ?= 100
 LAT_NBURST   ?= 300
 ABUILD       ?= both
@@ -586,7 +589,8 @@ acc_build:
 	@for f in $(ACC_COMMON) $(BSRC_$(ABUILD)) $(ACC_TB_TVLA) $(ACC_DIR)/msk_counts.vh $(UNP)/sca_capture.vh; do \
 	  test -f $$f || { echo "  [FAIL] $$f missing"; exit 1; }; done
 	@echo "=== $(BNAME): $(ACC_TRACES) traces, $(ACC_ROWS)x$(ACC_COLS) WAVES=$(ACC_WAVES) ACCW=$(ACC_ACCW) MW=$(ACC_MW) NRQ=$(ACC_NRQ) DOM_REG=$(ACC_DOM_REG), DUMP_TAIL=$(DUMP_TAIL)"
-	$(IVERILOG) -g2012 -I $(UNP) -I $(ACC_DIR) $(BDEF_$(ABUILD)) -o $(BUILD)/tb_tvla_$(BNAME).vvp \
+	$(IVERILOG) -g2012 -I $(UNP) -I $(ACC_DIR) -DRNG_ARM=$(ARM) -DRNG_SALT=$(SALT) \
+	       $(BDEF_$(ABUILD)) -o $(BUILD)/tb_tvla_$(BNAME).vvp \
 	       $(ACC_COMMON) $(BSRC_$(ABUILD)) $(ACC_TB_TVLA)
 	$(VVP) -n $(BUILD)/tb_tvla_$(BNAME).vvp +NTRACES=$(ACC_TRACES) +SEED=$(SEED) +MODE=tvla \
 	       +TVLA_TARGET=wt +ACTS=$(ACTS) +DUMP_TAIL=$(DUMP_TAIL) +TAG=$(BTAG) +OUTDIR=$(BTR)

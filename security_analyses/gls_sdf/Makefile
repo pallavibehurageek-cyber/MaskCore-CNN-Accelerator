@@ -22,6 +22,13 @@
 #        results -> glitch_outputs/glitch_complete_accelerator_<build>_<acts>[_null]/
 #
 #   Pieces: make glitch_traces (traces only), make glitch_analyses (analyses only)
+#
+#   make glitch_sensitivity_all BUILD=both  <- detection-sensitivity calibration of the
+#        glitch analysis at all 40000 traces, fixed AND random activations:
+#        first TVLA (1st order, 2nd univariate, 2nd bivariate) for both cases,
+#        then ADLA for both cases (slow).
+#        No new simulation: a leak of known size is planted in the existing traces.
+#        results -> glitch_outputs/glitch_complete_accelerator_<build>_<acts>/sensitivity/
 # Everything this folder writes has "glitch" in its name.
 #
 # BUILD = unprotected | arr | rq | both   (same four builds as ../protected)
@@ -47,6 +54,11 @@
 # PERM     ADLA permutations;  BIV_PERM  bivariate label shuffles (null of max|t|)
 # BIV_MAXLAG  bivariate: largest cycle distance tested (empty = every pair)
 # PROGRESS_S  seconds between progress lines on the terminal during a trace run
+# SENS_PROXY     energies calibrated by glitch_sensitivity (P_tot,P_reg,P_comb)
+# SENS_TRIALS    repeats per point for the t-tests;  SENS_AD_TRIALS  same for ADLA
+# SENS_AD_PERM   label permutations per ADLA half threshold (as the main ADLA: PERM/2)
+# SENS_PART      all | tvla | adla  (for make glitch_sensitivity)
+# SENS_CYCLES    planting cycles, e.g. 31,91,125 (empty = one clean cycle per third)
 BUILD     ?= both
 ACTS      ?= random
 MODE      ?= tvla
@@ -67,6 +79,11 @@ PERM      ?= 500
 PROGRESS_S ?= 120
 BIV_PERM  ?= 100
 BIV_MAXLAG ?=
+SENS_PROXY     ?= P_tot,P_reg,P_comb
+SENS_TRIALS    ?= 200
+SENS_AD_TRIALS ?= 100
+SENS_AD_PERM   ?= $(shell echo $$(( $(PERM) / 2 > 100 ? $(PERM) / 2 : 100 )))
+SENS_CYCLES    ?=
 
 # accelerator parameters: identical to ../protected/Makefile
 ACC_N     := 8
@@ -193,7 +210,7 @@ NPER  := $(shell echo $$(( ( $(NTRACES) / $(JOBS) + 1 ) / 2 * 2 )))
 JOBIDS := $(shell seq 0 $$(( $(JOBS) - 1 )))
 JOB_NPZ := $(foreach j,$(JOBIDS),$(TR)/$(RUN)_j$(j).npz)
 
-.PHONY: help pdk selftest all synth pnr sta sdf calib check traces analyses glitch_traces glitch_analyses glitch_all clean_build clean_traces check_build check_passed
+.PHONY: help pdk selftest all synth pnr sta sdf calib check traces analyses glitch_traces glitch_analyses glitch_all glitch_sensitivity glitch_sensitivity_tvla glitch_sensitivity_adla glitch_sensitivity_all clean_build clean_traces check_build check_passed
 .SECONDARY:
 
 help:
@@ -428,6 +445,52 @@ analyses:
 glitch_analyses:
 	$(MAKE) --no-print-directory analyses MODE=tvla ACTS=random
 	$(MAKE) --no-print-directory analyses MODE=tvla ACTS=fixed
+
+# ---------------------------------------------------------------- 8b. detection sensitivity
+# make glitch_sensitivity_all BUILD=both
+#   1. TVLA part, random activations   (1st order, 2nd univariate, 2nd bivariate)  fast
+#   2. TVLA part, fixed activations
+#   3. ADLA part, random activations   slow (permutation thresholds)
+#   4. ADLA part, fixed activations
+#   so all TVLA results and plots are on disk before ADLA starts.
+# One run / one part:  make glitch_sensitivity BUILD=both ACTS=random|fixed SENS_PART=tvla|adla|all
+#   make glitch_sensitivity_tvla   steps 1-2 only;   make glitch_sensitivity_adla   steps 3-4 only
+# Same calibration as ../protected (acc_sensitivity, calibrate_sensitivity.py), on the glitch
+# traces, at ONE trace count: all traces of the run (40000 = 20000 fixed + 20000 random).
+# A synthetic leak of known size is planted at clean cycles (no new simulation) and the
+# exact detection rule of the main analysis is run on it many times:
+#   1st-order TVLA (mean shift, Hamming-distance, spread over 1/2/4/8 cycles, pitfall),
+#   2nd-order univariate (variance leak), 2nd-order bivariate (two-cycle leak), ADLA.
+# Output: glitch_outputs/<run>/sensitivity/
+#   TVLA part: 6 plots per energy + <run>__sensitivity_tvla_{summary,curves}.csv + _tvla_log.txt
+#   ADLA part: 1 plot per energy  + <run>__sensitivity_adla_{summary,curves}.csv + _adla_log.txt
+SENS_PART ?= all
+SO := $(AO)/sensitivity
+SENS_SFX = $(if $(filter all,$(strip $(SENS_PART))),,_$(strip $(SENS_PART)))
+glitch_sensitivity:
+	@test -f $(TR)/$(RUN).npz || { echo "  [FAIL] $(TR)/$(RUN).npz missing: run the traces first"; exit 1; }
+	@test -n "$(filter all tvla adla,$(strip $(SENS_PART)))" || { echo "  [FAIL] SENS_PART=$(SENS_PART): use all, tvla or adla"; exit 1; }
+	@mkdir -p $(SO)
+	@echo "=== [$(BUILD)] detection sensitivity ($(SENS_PART)) of $(RUN)  (GLITCHES INCLUDED)"
+	$(LINEBUF) $(PY) $(SCR)/glitch_sensitivity.py --npz $(TR)/$(RUN).npz --out $(SO) --part $(SENS_PART) \
+	  --proxies $(SENS_PROXY) --trials $(SENS_TRIALS) --ad-trials $(SENS_AD_TRIALS) \
+	  --ad-perm $(SENS_AD_PERM) --seed $(SEED) $(if $(strip $(SENS_CYCLES)),--cycles $(SENS_CYCLES)) \
+	  | tee $(SO)/$(RUN)__sensitivity$(SENS_SFX)_log.txt
+	@echo "  -> $(SO)/"
+
+glitch_sensitivity_tvla:
+	$(PY) $(SCR)/glitch_sensitivity.py --self-test
+	@for a in random fixed; do \
+	  $(MAKE) --no-print-directory glitch_sensitivity MODE=tvla ACTS=$$a SENS_PART=tvla || exit 1; done
+
+glitch_sensitivity_adla:
+	@for a in random fixed; do \
+	  $(MAKE) --no-print-directory glitch_sensitivity MODE=tvla ACTS=$$a SENS_PART=adla || exit 1; done
+
+glitch_sensitivity_all:
+	$(MAKE) --no-print-directory glitch_sensitivity_tvla
+	@echo "=== TVLA sensitivity done for both cases; now ADLA (slow)"
+	$(MAKE) --no-print-directory glitch_sensitivity_adla
 
 # ---------------------------------------------------------------- 9. EVERYTHING
 # make glitch_all BUILD=both JOBS=<cores>
