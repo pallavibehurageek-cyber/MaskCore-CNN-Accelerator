@@ -1,0 +1,126 @@
+==============================================================================
+SENSITIVITY CALIBRATION (glitch traces)  glitch_complete_accelerator_both_random   part: TVLA (1st order, 2nd univariate, 2nd bivariate)
+  power model: gate-level FreePDK45, SDF delays: glitches included; switching + cell internal energy
+  traces: 20000 fixed, 20000 random; evaluated at all of them (20000 per group)
+  threshold |t| > 4.5 with half-split confirmation; ADLA alpha 1e-05
+  trials per point: 200 (t-tests), 100 (ADLA); seed 1
+------------------------------------------------------------------------------
+P_tot: planting cycles [17, 92, 139]
+  cycle 17: sigma 40.70 fJ, mean energy 66295.3 fJ, real t1 -1.59 t2 -0.58
+    1st order and univariate 2nd order done  (34 s)
+  cycle 92: sigma 1134.96 fJ, mean energy 71676.5 fJ, real t1 0.35 t2 -1.21
+    1st order and univariate 2nd order done  (64 s)
+  cycle 139: sigma 853.56 fJ, mean energy 100797.1 fJ, real t1 1.09 t2 0.94
+    1st order and univariate 2nd order done  (94 s)
+  pair 17-18: sigma 40.7 / 37.3 fJ, real bivariate t 0.78
+  pair 92-93: sigma 1.13e+03 / 1.27e+03 fJ, real bivariate t -0.89
+  pair 139-141: sigma 854 / 815 fJ, real bivariate t -0.57
+    bivariate done  (103 s)
+
+  P_tot, 40000 traces: smallest leak caught 95 % of the time
+    1st-order             cycle 17      shift : Delta = 9.3 % of sigma = 3.766 fJ = 0.006 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 17      hd    : Delta = 9.1 % of sigma = 3.687 fJ = 0.006 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 17      variance leak : a^2 = 13.0 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 17-17  spread m=1 : total 9.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 17-18  spread m=2 : total 16.8 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 17-20  spread m=4 : total 29.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 17-24  spread m=8 : total 53.9 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycle 92      shift : Delta = 9.3 % of sigma = 105.543 fJ = 0.147 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 92      hd    : Delta = 9.2 % of sigma = 104.080 fJ = 0.145 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 92      variance leak : a^2 = 12.9 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 92-92  spread m=1 : total 9.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 92-93  spread m=2 : total 17.6 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 92-95  spread m=4 : total 31.2 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 92-99  spread m=8 : total 58.2 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycle 139     shift : Delta = 9.3 % of sigma = 79.688 fJ = 0.079 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 139     hd    : Delta = 9.2 % of sigma = 78.588 fJ = 0.078 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 139     variance leak : a^2 = 13.5 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 139-139 spread m=1 : total 9.4 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 139-140 spread m=2 : total 16.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 139-142 spread m=4 : total 30.5 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 139-146 spread m=8 : total 54.1 % of sigma  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 17-18  two-cycle leak: covariance = 10.1 % of sigma1*sigma2  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 92-93  two-cycle leak: covariance = 10.2 % of sigma1*sigma2  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 139-141 two-cycle leak: covariance = 10.3 % of sigma1*sigma2  (false alarm at 0: 0.000)
+  trace-wide false alarm (permuted labels, any cycle): first order 0/200, second order 0/200
+------------------------------------------------------------------------------
+P_reg: planting cycles [38, 73, 142]
+  cycle 38: sigma 34.73 fJ, mean energy 66236.2 fJ, real t1 -0.08 t2 1.23
+    1st order and univariate 2nd order done  (158 s)
+  cycle 73: sigma 62.48 fJ, mean energy 66822.8 fJ, real t1 0.25 t2 0.37
+    1st order and univariate 2nd order done  (188 s)
+  cycle 142: sigma 390.09 fJ, mean energy 83114.5 fJ, real t1 1.21 t2 0.71
+    1st order and univariate 2nd order done  (217 s)
+  pair 38-44: sigma 34.7 / 34.7 fJ, real bivariate t -0.34
+  pair 73-77: sigma 62.5 / 34.1 fJ, real bivariate t -0.23
+  pair 142-143: sigma 390 / 323 fJ, real bivariate t 1.34
+    bivariate done  (226 s)
+
+  P_reg, 40000 traces: smallest leak caught 95 % of the time
+    1st-order             cycle 38      shift : Delta = 9.2 % of sigma = 3.207 fJ = 0.005 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 38      hd    : Delta = 9.4 % of sigma = 3.262 fJ = 0.005 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 38      variance leak : a^2 = 13.6 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 38-38  spread m=1 : total 9.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 38-39  spread m=2 : total 17.3 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 38-41  spread m=4 : total 30.6 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 38-45  spread m=8 : total 54.1 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycle 73      shift : Delta = 9.4 % of sigma = 5.868 fJ = 0.009 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 73      hd    : Delta = 9.2 % of sigma = 5.769 fJ = 0.009 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 73      variance leak : a^2 = 13.7 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 73-73  spread m=1 : total 10.0 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 73-74  spread m=2 : total 18.6 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 73-76  spread m=4 : total 30.2 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 73-80  spread m=8 : total 54.4 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycle 142     shift : Delta = 9.3 % of sigma = 36.095 fJ = 0.043 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 142     hd    : Delta = 9.1 % of sigma = 35.655 fJ = 0.043 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 142     variance leak : a^2 = 13.8 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 142-142 spread m=1 : total 10.1 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 142-143 spread m=2 : total 17.0 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 142-145 spread m=4 : total 30.2 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 142-149 spread m=8 : total 57.7 % of sigma  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 38-44  two-cycle leak: covariance = 9.7 % of sigma1*sigma2  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 73-77  two-cycle leak: covariance = 10.1 % of sigma1*sigma2  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 142-143 two-cycle leak: covariance = 10.2 % of sigma1*sigma2  (false alarm at 0: 0.000)
+  trace-wide false alarm (permuted labels, any cycle): first order 0/200, second order 0/200
+------------------------------------------------------------------------------
+P_comb: planting cycles [21, 107, 143]
+  cycle 21: sigma 12.19 fJ, mean energy 118.8 fJ, real t1 -0.59 t2 0.53
+    1st order and univariate 2nd order done  (278 s)
+  cycle 107: sigma 1208.62 fJ, mean energy 30236.2 fJ, real t1 -1.47 t2 0.76
+    1st order and univariate 2nd order done  (307 s)
+  cycle 143: sigma 613.25 fJ, mean energy 17070.5 fJ, real t1 0.66 t2 1.82
+    1st order and univariate 2nd order done  (336 s)
+  pair 21-22: sigma 12.2 / 179 fJ, real bivariate t -1.13
+  pair 107-108: sigma 1.21e+03 / 1.24e+03 fJ, real bivariate t -0.24
+  pair 143-144: sigma 613 / 592 fJ, real bivariate t 1.65
+    bivariate done  (345 s)
+
+  P_comb, 40000 traces: smallest leak caught 95 % of the time
+    1st-order             cycle 21      shift : Delta = 9.2 % of sigma = 1.119 fJ = 0.942 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 21      hd    : Delta = 9.3 % of sigma = 1.134 fJ = 0.955 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 21      variance leak : a^2 = 13.3 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 21-21  spread m=1 : total 9.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 21-22  spread m=2 : total 16.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 21-24  spread m=4 : total 29.6 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 21-28  spread m=8 : total 52.2 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycle 107     shift : Delta = 9.2 % of sigma = 111.597 fJ = 0.369 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 107     hd    : Delta = 9.3 % of sigma = 112.670 fJ = 0.373 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 107     variance leak : a^2 = 14.5 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 107-107 spread m=1 : total 9.9 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 107-108 spread m=2 : total 16.9 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 107-110 spread m=4 : total 29.4 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 107-114 spread m=8 : total 53.4 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycle 143     shift : Delta = 8.8 % of sigma = 53.882 fJ = 0.316 % of the mean energy  (false alarm at 0: 0.000)
+    1st-order             cycle 143     hd    : Delta = 9.2 % of sigma = 56.463 fJ = 0.331 % of the mean energy  (false alarm at 0: 0.000)
+    2nd-order univariate  cycle 143     variance leak : a^2 = 13.5 % of sigma^2  (false alarm at 0: 0.000)
+    1st-order             cycles 143-143 spread m=1 : total 9.7 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 143-144 spread m=2 : total 16.9 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 143-146 spread m=4 : total 29.6 % of sigma  (false alarm at 0: 0.000)
+    1st-order             cycles 143-150 spread m=8 : total 54.1 % of sigma  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 21-22  two-cycle leak: covariance = 10.0 % of sigma1*sigma2  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 107-108 two-cycle leak: covariance = 10.1 % of sigma1*sigma2  (false alarm at 0: 0.000)
+    2nd-order bivariate   cycles 143-144 two-cycle leak: covariance = 9.6 % of sigma1*sigma2  (false alarm at 0: 0.000)
+  trace-wide false alarm (permuted labels, any cycle): first order 0/200, second order 0/200
+------------------------------------------------------------------------------
+written to /home/ihs24/Desktop/Secure-AI-Accelerator-Design/security_analyses/gls_sdf/glitch_outputs/glitch_complete_accelerator_both_random/sensitivity  (369 s)
+==============================================================================
