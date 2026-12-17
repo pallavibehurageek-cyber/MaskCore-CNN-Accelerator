@@ -1,3 +1,9 @@
+`ifndef RNG_ARM
+ `define RNG_ARM 0
+`endif
+`ifndef RNG_SALT
+ `define RNG_SALT 0          // XORed into every generator seed: another salt = another frozen/replay vector
+`endif
 // Weight-masked array: one weight share per PE plus a shared random-weight (shadow) column
 
 // p = (a * ws) mod 2^SW, a signed N-bit, ws any SW-bit residue
@@ -176,6 +182,15 @@ module shadow_pe #(
 endmodule
 
 // Mask generator
+//
+// RNG_ARM (compile-time switch for the PRNG experiment, -DRNG_ARM=n; default 0 leaves the
+// hardware exactly as built):
+//   0  normal  fresh masks every tile; generator free-running
+//   1  zero    masks forced to 0; the generator still runs
+//   2  frozen  masks = one constant vector, generator stopped: nothing in the mask path ever switches
+//   3  replay  the generator restarts from SEED at every refresh, so every tile gets the SAME
+//              random vector; generator and mask nets switch exactly as in arm 0
+// Arms 2 and 3 use the same mask vector during compute (rw[g] = sample(ROWS-1-g)).
 module wmask_gen #(
     parameter SW       = 19,
     parameter ROWS     = 5,
@@ -187,6 +202,19 @@ module wmask_gen #(
     input  wire                 mask_en,
     output wire [ROWS*SW-1:0]   r_flat
 );
+    localparam integer ARM = `RNG_ARM;
+    localparam [63:0]  SD  = SEED ^ `RNG_SALT;
+    localparam [63:0]  S0  = (SD == 64'd0) ? 64'd1 : SD;
+
+    function [63:0] xs(input [63:0] v);            // one xorshift64 step
+        reg [63:0] a, b;
+        begin a = v ^ (v << 13); b = a ^ (a >> 7); xs = b ^ (b << 17); end
+    endfunction
+    function [SW-1:0] sample(input integer i);     // i-th mask word of the sequence started at S0
+        integer j; reg [63:0] v;
+        begin v = S0; for (j = 0; j < i; j = j + 1) v = xs(v); sample = v[SW-1:0]; end
+    endfunction
+
     reg  [63:0] x;
     wire [63:0] x1 = x  ^ (x  << 13);
     wire [63:0] x2 = x1 ^ (x1 >> 7);
@@ -194,18 +222,51 @@ module wmask_gen #(
 
     reg [SW-1:0] rw [0:ROWS-1];
     integer k;
-    always @(posedge clk) begin
-        if (!reset_n) begin
-            x <= (SEED == 64'd0) ? 64'd1 : SEED;
-            for (k = 0; k < ROWS; k = k + 1) rw[k] <= {SW{1'b0}};
-        end else begin
-            x <= x3;                                  // free-running
-            if (refresh) begin
-                rw[0] <= mask_en ? x[SW-1:0] : {SW{1'b0}};
-                for (k = 1; k < ROWS; k = k + 1) rw[k] <= rw[k-1];
+    generate
+        if (ARM == 0 || ARM == 1) begin : g_seq
+            wire mask_en_i = (ARM == 1) ? 1'b0 : mask_en;
+            always @(posedge clk) begin
+                if (!reset_n) begin
+                    x <= S0;
+                    for (k = 0; k < ROWS; k = k + 1) rw[k] <= {SW{1'b0}};
+                end else begin
+                    x <= x3;                                  // free-running
+                    if (refresh) begin
+                        rw[0] <= mask_en_i ? x[SW-1:0] : {SW{1'b0}};
+                        for (k = 1; k < ROWS; k = k + 1) rw[k] <= rw[k-1];
+                    end
+                end
+            end
+        end else if (ARM == 2) begin : g_frozen
+            always @(posedge clk) begin
+                if (!reset_n) begin
+                    x <= S0;
+                    for (k = 0; k < ROWS; k = k + 1) rw[k] <= sample(ROWS - 1 - k);
+                end
+                // generator stopped, refresh ignored: x and rw never change again
+            end
+        end else begin : g_replay
+            reg rf_d;
+            wire        first = refresh & ~rf_d;              // first cycle of the refresh burst
+            wire [63:0] xc    = first ? S0 : x;               // restart the sequence there
+            wire [63:0] xc1 = xc  ^ (xc  << 13);
+            wire [63:0] xc2 = xc1 ^ (xc1 >> 7);
+            wire [63:0] xc3 = xc2 ^ (xc2 << 17);
+            always @(posedge clk) begin
+                if (!reset_n) begin
+                    x <= S0; rf_d <= 1'b0;
+                    for (k = 0; k < ROWS; k = k + 1) rw[k] <= {SW{1'b0}};
+                end else begin
+                    rf_d <= refresh;
+                    x    <= xc3;                              // free-running between refreshes
+                    if (refresh) begin
+                        rw[0] <= mask_en ? xc[SW-1:0] : {SW{1'b0}};
+                        for (k = 1; k < ROWS; k = k + 1) rw[k] <= rw[k-1];
+                    end
+                end
             end
         end
-    end
+    endgenerate
     genvar g;
     generate
         for (g = 0; g < ROWS; g = g + 1) begin : g_out
