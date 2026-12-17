@@ -31,7 +31,7 @@ The additional RTL variants in `protected_designs/source/` include masked multip
 | `protected_designs/complete_accelerator/` | Integrated accelerator RTL, unprotected and protected top-level variants, and functional, throughput, latency, and TVLA testbenches. |
 | `protected_designs/sim/` | Simulation collateral for protected-design functional checks. |
 | `security_analyses/unprotected/` | Side-channel capture infrastructure and analysis scripts for unprotected designs. |
-| `security_analyses/protected/` | Side-channel testbenches and analysis flows for protected designs, including first-order TVLA, second-order TVLA, and ADLA. |
+| `security_analyses/protected/` | Side-channel testbenches and analysis flows for protected designs, including first-order TVLA, second-order TVLA, ADLA, and the masked-array QIF experiment. |
 | `security_analyses/gls_sdf/` | Gate-level, SDF-aware trace generation and glitch-aware leakage analysis. See the [GLS/SDF guide](security_analyses/gls_sdf/README.md). |
 | `area_overhead_analysis/` | Synthesis and physical-implementation scripts, area reports, and supporting results. |
 | `timing/` | Timing constraints, implementation scripts, PDK configuration, derived files, and routed timing results. |
@@ -62,7 +62,16 @@ make glitch_all BUILD=both JOBS=8
 
 The flow prerequisites, build choices, trace options, output files, and interpretation notes are documented in [security_analyses/gls_sdf/README.md](security_analyses/gls_sdf/README.md). The directory also contains the glitch-sensitivity analysis script and saved sensitivity outputs, including plots, CSV summaries, and logs under `scripts/` and `glitch_outputs/`.
 
-These results are simulation-based measurements. They are not certification of resistance to every physical side-channel attack.
+### Quantitative information-flow analysis
+
+The repository also includes an experimental QIF capture for the **centre PE of the current shared-mask systolic array**. It sweeps the full signed INT8 centre-weight secret space, records local PE activity, and supports an unmasked positive control through `MASK_EN=0`.
+
+- Testbench: [`tb_qif_array_centre_wmask_shared.sv`](security_analyses/protected/tb/tb_qif_array_centre_wmask_shared.sv)
+- Build, capture, conversion, and estimation instructions: [`QIF_MASKED_ARRAY.md`](security_analyses/protected/QIF_MASKED_ARRAY.md)
+
+The capture reuses the QIF metadata, VCD conversion, and estimation utilities under `security_analyses/unprotected/`. It measures zero-delay RTL activity at one PE, not full-chip leakage, and does not include glitch effects. Interpret the result alongside the gate-level SDF analysis; a low QIF estimate is not proof of security.
+
+These analysis results are simulation-based measurements. They are not certification of resistance to every physical side-channel attack.
 
 ### Timing and physical implementation
 
@@ -104,7 +113,8 @@ Exact tool versions, libraries, environment variables, and build options are flo
 
 - Arithmetic masking introduces area, register, routing, and timing costs that depend on the chosen architecture and implementation.
 - Mask-generation quality, mask reuse, datapath coverage, and unprotected logic affect the protection actually provided.
-- TVLA, second-order analysis, ADLA, and glitch-aware simulation are analysis techniques, not proof against all attack models.
+- TVLA, second-order analysis, ADLA, QIF, and glitch-aware simulation are analysis techniques, not proof against all attack models.
+- The masked-array QIF experiment is centre-PE-local and zero-delay; it does not replace full-array or gate-level leakage evaluation.
 - PPA and timing results apply to the RTL, constraints, libraries, and tool settings recorded by each report. Re-run the flows after changing RTL, parameters, constraints, or technology files.
 - Stored analysis outputs are tied to their recorded trace configuration and design snapshot; they should not be assumed to describe later RTL revisions automatically.
 
