@@ -1,3 +1,9 @@
+`ifndef RNG_ARM
+ `define RNG_ARM 0
+`endif
+`ifndef RNG_SALT
+ `define RNG_SALT 0          // XORed into every generator seed: another salt = another frozen/replay vector
+`endif
 // First-order, 2-share Boolean masking gadgets
 
 module msk_dly #(parameter W = 1, parameter REG = 1) (
@@ -205,17 +211,43 @@ module msk_and_tree (clk, x0, x1, z, y0, y1);
 endmodule
 
 // W fresh random bits per cycle from ceil(W/64) xorshift64 generators
+//
+// RNG_ARM (compile-time switch for the PRNG experiment, -DRNG_ARM=n; default 0 = as built):
+//   0  normal  generator steps while en is high, state persists across tiles
+//   1  zero    rnd forced to 0; the generators still step (their registers still switch)
+//   2  frozen  generators never step: rnd is one constant vector, no switching
+//   3  replay  state is reloaded from the seed once per tile (after RP_IDLE idle cycles of en),
+//              so every tile sees the SAME random sequence; switching as in arm 0
 module rng_bank #(
     parameter W = 64,
-    parameter [63:0] SEED = 64'h0123_4567_89AB_CDEF
+    parameter [63:0] SEED = 64'h0123_4567_89AB_CDEF,
+    parameter integer RP_IDLE = 40         // arm 3 only: idle cycles of en before the seed state is reloaded;
+                                           // must exceed the longest gap inside a tile and stay below the gap between tiles
 ) (
     input  wire         clk,
     input  wire         reset_n,
     input  wire         en,
     output wire [W-1:0] rnd
 );
+    localparam integer ARM = `RNG_ARM;
     localparam NG = (W + 63) / 64;
     wire [NG*64-1:0] all;
+
+    wire rs;                                // arm 3: reload the seed state (once, during the idle gap)
+    generate
+        if (ARM == 3) begin : g_idle
+            reg [7:0] idle;
+            always @(posedge clk) begin
+                if (!reset_n)                idle <= 8'd0;
+                else if (en)                 idle <= 8'd0;
+                else if (idle < RP_IDLE)     idle <= idle + 1'b1;
+            end
+            assign rs = (idle == RP_IDLE - 1) && !en;
+        end else begin : g_noidle
+            assign rs = 1'b0;
+        end
+    endgenerate
+
     genvar g;
     generate
         for (g = 0; g < NG; g = g + 1) begin : g_x
@@ -224,13 +256,13 @@ module rng_bank #(
             wire [63:0] x2 = x1 ^ (x1 >> 7);
             wire [63:0] x3 = x2 ^ (x2 << 17);
             always @(posedge clk) begin
-                if (!reset_n) x <= SEED ^ (64'h9E37_79B9_7F4A_7C15 * (g + 1));
-                else if (en)  x <= x3;
+                if (!reset_n || rs)                 x <= (SEED ^ `RNG_SALT) ^ (64'h9E37_79B9_7F4A_7C15 * (g + 1));
+                else if (en && ARM != 2)            x <= x3;
             end
             assign all[g*64 +: 64] = x;
         end
     endgenerate
-    assign rnd = all[W-1:0];
+    assign rnd = (ARM == 1) ? {W{1'b0}} : all[W-1:0];
 endmodule
 
 // msk_prefix
