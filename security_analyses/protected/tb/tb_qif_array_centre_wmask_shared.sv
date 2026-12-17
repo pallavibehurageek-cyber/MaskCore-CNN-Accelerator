@@ -91,6 +91,8 @@ module tb_qif_array_centre_wmask_shared;
     integer MASK_EN_I;
     integer QCAP;
     integer i, r, c, k, sid;
+    integer secret_order [0:255];
+    integer shuffle_j, shuffle_tmp;
     integer sval;
     reg signed [N-1:0] tmp8;
 
@@ -140,6 +142,20 @@ module tb_qif_array_centre_wmask_shared;
         for (i = 0; i < QN; i = i + 1) begin
             qif_progress(i, QN);
 
+            // Shuffle the complete secret space once per 256-trace block.
+            // This keeps every value balanced while avoiding a monotonic
+            // secret sweep that could alias with simulator-state drift.
+            if ((i % 256) == 0) begin
+                for (k = 0; k < 256; k = k + 1)
+                    secret_order[k] = k;
+                for (k = 255; k > 0; k = k - 1) begin
+                    shuffle_j = rand_word(32) % (k + 1);
+                    shuffle_tmp = secret_order[k];
+                    secret_order[k] = secret_order[shuffle_j];
+                    secret_order[shuffle_j] = shuffle_tmp;
+                end
+            end
+
             // Fresh random context on every trace.
             for (r = 0; r < ROWS; r = r + 1) begin
                 A[r] = rand_i8(0);
@@ -147,8 +163,9 @@ module tb_qif_array_centre_wmask_shared;
                     W[r][c] = rand_i8(0);
             end
 
-            // Sweep the complete signed INT8 secret space uniformly.
-            sid = i % 256;
+            // Sweep every signed INT8 secret exactly once per block,
+            // in the randomized order prepared above.
+            sid = secret_order[i % 256];
             sval = sid - 128;
             W[CR][CC] = sval;
 
