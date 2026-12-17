@@ -1,0 +1,18 @@
+--- a/tb_tvla_accelerator.sv
++++ b/tb_tvla_accelerator.sv
+@@ -91,6 +91,7 @@
+ `else
+         initial begin #1; $dumpvars(0, u_top.u_array); end
+ `endif
++`ifndef TVLA_ARRAY_ONLY        // -DTVLA_ARRAY_ONLY: dump only the PEs and the shadow PEs (the array under test)
+         initial begin #1; $dumpvars(0, u_top.u_psum_accum); end
+         // weight path: weight memory (read port, words) and load controller, all builds
+         initial begin #1; $dumpvars(0, u_top.u_fl_gb); end
+@@ -127,6 +128,7 @@
+                 end
+             end
+         end
++`endif
+     endgenerate
+ 
+     // activity monitors for the window calibration
