@@ -12,7 +12,7 @@ The testbench is intentionally tied to the current RTL rather than the older two
 - **Masking:** the DUT refreshes its row masks before every weight load. Mask refresh and weight loading are outside the capture window.
 - **Positive control:** `MASK_EN=0` sets the row masks to zero, so the centre PE receives an unmasked weight share.
 
-The testbench self-checks that exactly one valid operation reaches the centre PE in each capture window and that the observed activation matches the injected activation.
+The testbench sweeps all 256 signed INT8 secret values exactly once per 256-trace block, in a freshly shuffled order. This keeps the classes balanced without using a monotonically increasing secret sequence. It also self-checks that exactly one valid operation reaches the centre PE in each capture window and that the observed activation matches the injected activation.
 
 ## Build
 
@@ -31,6 +31,17 @@ iverilog -g2012 \
   protected_designs/source/systolic_array_wmask_shared.sv \
   security_analyses/protected/tb/tb_qif_array_centre_wmask_shared.sv
 ```
+
+## Functional check first
+
+Before collecting QIF traces, run the existing functional-equivalence test for the same shared-mask array:
+
+\`\`\`bash
+cd security_analyses/protected
+make func DUT=wmask_shared_array
+\`\`\`
+
+Return to the repository root before following the capture commands below.
 
 ## Run the masked capture and positive control
 
