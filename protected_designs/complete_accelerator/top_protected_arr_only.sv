@@ -120,22 +120,13 @@ module flexnn_top_arr_masked #(
     // weights are stored as two shares, m and sext(w) - m (fresh random m per word), in two memories
     // that are read in different cycles; the load controller turns each pair into w - R of its row
     wire              wt_phase;              // from the load controller
-    localparam NGW = (2*XW + 63) / 64;
-    wire [NGW*64-1:0] wrx;
-    genvar gw;
-    generate
-        for (gw = 0; gw < NGW; gw = gw + 1) begin : g_wrng
-            reg  [63:0] x;
-            wire [63:0] x1 = x  ^ (x  << 13);
-            wire [63:0] x2 = x1 ^ (x1 >> 7);
-            wire [63:0] x3 = x2 ^ (x2 << 17);
-            always @(posedge clk) begin
-                if (!rst_n)                    x <= 64'h5DEE_CE66_D1CE_4E5B ^ (64'h9E37_79B9_7F4A_7C15 * (gw + 1));
-                else if (fl_wr_en_q | wt_phase) x <= x3;      // steps only while weights are written or loaded
-            end
-            assign wrx[gw*64 +: 64] = x;
-        end
-    endgenerate
+    // weight-memory share masks: one fresh word m per weight written, plus the random word that fills the
+    // gap cycles of the load. rng_bank = the same xorshift64 generators and seed as the inline version this
+    // replaces; it is a module so that the RNG_ARM switch (zero / frozen / replay) reaches it too.
+    // RP_IDLE 60: longest idle gap of the enable inside one tile is 23 cycles, shortest gap between tiles 106.
+    wire [2*XW-1:0] wrx;
+    rng_bank #(.W(2*XW), .SEED(64'h5DEE_CE66_D1CE_4E5B), .RP_IDLE(60)) u_wrng (
+        .clk(clk), .reset_n(rst_n), .en(fl_wr_en_q | wt_phase), .rnd(wrx));
     wire [XW-1:0]        fl_wr_m    = wrx[XW-1:0];
     wire [XW-1:0]        wt_gap_rnd = wrx[2*XW-1:XW];
     wire signed [XW-1:0] fl_wr_ext  = $signed(fl_wr_data_q);
