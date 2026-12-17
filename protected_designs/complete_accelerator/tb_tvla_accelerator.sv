@@ -1,5 +1,8 @@
 `timescale 1ns/1ps
 // TVLA dataset for the complete accelerator, weights secret (+ACTS=random|fixed, +DUMP_TAIL, -DPROT/-DRQ_ONLY/-DARR_ONLY)
+`ifndef RNG_ARM
+`define RNG_ARM 0
+`endif
 module tb_tvla_accelerator;
     parameter N = 8, ACCW = 19, ROWS = 5, COLS = 5, WAVES = 4;
     parameter MW = 16, SW = 6, BW = 32, POOL_LEN = 1;
@@ -16,6 +19,7 @@ module tb_tvla_accelerator;
     localparam CW        = (POOL_LEN <= 1) ? 1 : $clog2(POOL_LEN+1);
     localparam XW        = 2*N + $clog2(ROWS);
     localparam IDLE_TAIL = 3;
+    localparam RNG_REPLAY_IDLE = (`RNG_ARM == 3) ? 40 : 0; // rng_bank default RP_IDLE in the requantizer
 
     `include "msk_counts.vh"
 `ifdef PROT
@@ -87,6 +91,7 @@ module tb_tvla_accelerator;
 `else
         initial begin #1; $dumpvars(0, u_top.u_array); end
 `endif
+`ifndef TVLA_ARRAY_ONLY        // -DTVLA_ARRAY_ONLY: dump only the PEs and the shadow PEs (the array under test)
         initial begin #1; $dumpvars(0, u_top.u_psum_accum); end
         // weight path: weight memory (read port, words) and load controller, all builds
         initial begin #1; $dumpvars(0, u_top.u_fl_gb); end
@@ -123,6 +128,7 @@ module tb_tvla_accelerator;
                 end
             end
         end
+`endif
     endgenerate
 
     // activity monitors for the window calibration
@@ -230,9 +236,10 @@ module tb_tvla_accelerator;
         end
         if (k < 0) begin $display("[SCA] FATAL: stream_start never seen"); $finish; end
         finish_tile;
-        // window end: post_done edge + 2, or last rng step + requant latency + 1
+        // Include arm 3's idle-counter drain, reseed, and requantizer propagation before the idle tail.
         quiet = k_done + 2;
-        if (k_rng >= 0 && k_rng + RQ_LAT + 1 > quiet) quiet = k_rng + RQ_LAT + 1;
+        if (k_rng >= 0 && k_rng + RNG_REPLAY_IDLE + RQ_LAT + 1 > quiet)
+            quiet = k_rng + RNG_REPLAY_IDLE + RQ_LAT + 1;
         CAPTURE = quiet + IDLE_TAIL;
 
 `ifdef PROT
